@@ -1,0 +1,8724 @@
+/* Page-Specific Proportional Layouts — Saffron Festive */
+
+/* Hero Ratio: 16:7 on desktop, balanced min-height on mobile */
+.ahilya-hero {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  padding-top: 92px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: var(--deep-brown);
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero {
+    min-height: 0;
+    aspect-ratio: 16 / 7;
+    padding-top: 84px;
+    align-items: center;
+  }
+}
+
+.ahilya-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-img {
+    object-position: center;
+  }
+}
+
+.ahilya-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(51, 33, 26, 0.92),
+    rgba(51, 33, 26, 0.58),
+    rgba(51, 33, 26, 0.18)
+  );
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-overlay {
+    background: linear-gradient(
+      to right,
+      rgba(51, 33, 26, 0.88),
+      rgba(51, 33, 26, 0.55),
+      transparent
+    );
+  }
+}
+
+.ahilya-subhero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(51, 33, 26, 0.68);
+}
+
+/* Brand Story Image: 1:1 square ratio */
+.ahilya-story-img-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: var(--border-gold-30);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 1 / 1;
+}
+
+.ahilya-story-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Collections Editorial Cards: 4:5 ratio */
+.ahilya-collection-editorial-wrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--cream-dark);
+}
+
+.ahilya-collection-editorial-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Shop All Filter Sidebar & Pagination */
+.ahilya-filter-sidebar {
+  border-radius: var(--radius-card);
+  border: var(--border-gold-30);
+  background-color: var(--surface-white);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-3);
+}
+
+.ahilya-filter-group {
+  border-bottom: var(--border-gold-30);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.ahilya-filter-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.ahilya-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  border: var(--border-gold-50);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ahilya-page-btn {
+  min-width: 40px;
+  height: 40px;
+  border-radius: var(--radius-btn);
+  border: var(--border-gold-30);
+  background-color: var(--surface-white);
+  color: var(--deep-brown);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-2);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-page-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+.ahilya-page-btn.active {
+  background-color: var(--brand-primary);
+  color: var(--cream);
+  border-color: var(--brand-primary);
+}
+
+.ahilya-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Product Details Gallery & Controls */
+.ahilya-pdp-gallery-main {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: var(--border-gold-30);
+  box-shadow: var(--shadow-card);
+  background-color: var(--cream-dark);
+  aspect-ratio: 3 / 4;
+}
+
+.ahilya-pdp-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-pdp-main-img.is-zoomed {
+  transform: scale(1.25);
+  cursor: zoom-out;
+}
+
+.ahilya-zoom-pill {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-btn);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: var(--border-gold-30);
+  color: var(--deep-brown);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.ahilya-thumb-btn {
+  padding: 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: var(--border-gold-30);
+  background-color: var(--cream-dark);
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ahilya-thumb-btn.active {
+  border: 2px solid var(--gold);
+}
+
+.ahilya-swatch-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: var(--border-gold-30);
+  cursor: pointer;
+}
+
+.ahilya-swatch-btn.active {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 153, 58, 0.3);
+}
+
+.ahilya-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0 0 var(--space-1) 0;
+  font-family: var(--font-serif);
+  font-size: 28px; /* H3 */
+  font-weight: 600;
+  color: var(--deep-brown-muted);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-tab-btn:hover {
+  color: var(--brand-primary);
+}
+
+.ahilya-tab-btn.active {
+  color: var(--brand-primary);
+  border-bottom-color: var(--gold);
+}
+
+.ahilya-trust-mini-card {
+  border-radius: var(--radius-card);
+  border: var(--border-gold-30);
+  background-color: var(--surface-white);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-2) var(--space-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+}
+
+/* Cart & Checkout Steps */
+.ahilya-step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ahilya-step-circle.current {
+  background-color: var(--brand-primary);
+  color: var(--cream);
+}
+
+.ahilya-step-circle.completed {
+  background-color: var(--success);
+  color: var(--cream);
+}
+
+.ahilya-step-circle.upcoming {
+  background-color: var(--surface-white);
+  color: var(--deep-brown-muted);
+  border: var(--border-gold-50);
+}
+
+.ahilya-step-line {
+  width: 64px;
+  height: 1px;
+  background-color: var(--gold);
+}
+
+@media (min-width: 768px) {
+  .ahilya-step-line {
+    width: 96px;
+  }
+}
+
+.ahilya-cart-thumb {
+  width: 96px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  border: var(--border-gold-30);
+  flex-shrink: 0;
+}
+
+.ahilya-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  border-radius: var(--radius-btn);
+  border: var(--border-gold-50);
+  background-color: var(--cream-dark);
+  overflow: hidden;
+}
+
+.ahilya-qty-btn {
+  width: 36px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--deep-brown);
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ahilya-qty-btn:hover {
+  background-color: var(--cream-container);
+}
+
+.ahilya-choice-card {
+  border-radius: var(--radius-card);
+  border: var(--border-gold-30);
+  background-color: var(--surface-white);
+  padding: var(--space-2);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-choice-card:hover {
+  border-color: var(--gold);
+}
+
+.ahilya-choice-card.selected {
+  border: 2px solid var(--gold);
+  background-color: var(--cream-dark);
+}
+
+/* About Timeline & Carousel */
+.ahilya-step-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-primary-soft);
+  color: var(--gold);
+  border: var(--border-gold-50);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ahilya-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  border: none;
+  padding: 0;
+  background-color: rgba(200, 153, 58, 0.4);
+  cursor: pointer;
+}
+
+.ahilya-carousel-dot.active {
+  background-color: var(--brand-primary);
+}
+
+/* Account Page */
+.ahilya-account-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 44px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--deep-brown);
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-account-link:hover {
+  background-color: var(--cream-dark);
+}
+
+.ahilya-account-link.active {
+  background-color: var(--brand-primary);
+  color: var(--cream);
+}
+
+.ahilya-status-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-btn);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.ahilya-status-delivered {
+  background-color: var(--cream-dark);
+  border: 1px solid rgba(37, 96, 59, 0.4);
+  color: var(--success);
+}
+
+.ahilya-status-shipped {
+  background-color: var(--brand-primary-soft);
+  color: var(--gold-text);
+}
+
+.ahilya-status-processing {
+  background-color: var(--cream-dark);
+  border: 1px solid rgba(181, 71, 27, 0.35);
+  color: var(--brand-primary);
+}
+
+.ahilya-discount-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-btn);
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+
+/* ==========================================================================
+   Quick Category Tiles & Circular Trending Collection (Reference Design)
+   ========================================================================== */
+
+.ahilya-quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (min-width: 992px) {
+  .ahilya-quick-grid {
+    gap: 40px;
+  }
+}
+
+.ahilya-quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 104px;
+  text-align: center;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .ahilya-quick-item {
+    width: 124px;
+  }
+}
+
+.ahilya-quick-item:hover {
+  transform: translateY(-3px);
+}
+
+.ahilya-quick-thumb {
+  width: 104px;
+  height: 104px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: var(--border-gold-30);
+  box-shadow: var(--shadow-card);
+  background-color: var(--surface-white);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .ahilya-quick-thumb {
+    width: 124px;
+    height: 124px;
+  }
+}
+
+.ahilya-quick-item:hover .ahilya-quick-thumb {
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ahilya-quick-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ahilya-quick-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--deep-brown);
+  line-height: 1.3;
+}
+
+.ahilya-quick-item:hover .ahilya-quick-label {
+  color: var(--brand-primary);
+}
+
+/* ==========================================================================
+   Reference UI: Right-Aligned Hero + Curved Cream Trending Collection
+   ========================================================================== */
+
+.ahilya-hero-ref-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 24px 20px 64px 20px;
+  background: linear-gradient(180deg, #1D0F0A 0%, #24120B 100%);
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-ref-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 72px 8% 72px 8%;
+    background: transparent;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+.ahilya-hero-ref-copy {
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ahilya-hero-ref-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  color: rgba(255, 247, 234, 0.96);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+  margin-bottom: 6px;
+}
+
+.ahilya-hero-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #E8C46E 0%, #CFA03B 100%);
+  color: #2A140B;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.ahilya-hero-gold-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  color: #2A140B;
+}
+
+/* Gently Curved Cream Showcase Band Overlapping Hero Bottom (20vh) */
+.ahilya-curved-trending-band {
+  position: relative;
+  z-index: 5;
+  margin-top: -46px;
+  padding-top: 0;
+  padding-bottom: 10px;
+  min-height: 20vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFF7EA 0%, #FFFDF8 100%);
+  border-bottom: 1px solid rgba(200, 153, 58, 0.25);
+}
+
+.ahilya-curved-mandala-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ahilya-curve-dome-svg {
+  position: absolute;
+  top: -56px;
+  left: 0;
+  width: 100%;
+  height: 58px;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ahilya-curved-heading-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: -48px;
+  margin-bottom: -34px;
+}
+
+.ahilya-curved-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.ahilya-curved-rule {
+  flex: 1 1 auto;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C8993A 60%, #C8993A);
+}
+
+.ahilya-curved-title-row .ahilya-curved-rule:last-child {
+  background: linear-gradient(90deg, #C8993A, #C8993A 40%, transparent);
+}
+
+.ahilya-curved-section-title {
+  font-family: var(--font-traditional);
+  font-size: clamp(18px, 1.75vw, 24px);
+  font-weight: 700;
+  color: #54171C;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Clean Reference Circular Portrait Cards + Label Below */
+.ahilya-ref-circle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 152px;
+  text-decoration: none;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-ref-circle-card:hover {
+  transform: translateY(-5px);
+}
+
+.ahilya-ref-circle-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #F4E6CE 100%);
+  border: 1.5px solid rgba(200, 153, 58, 0.65);
+  box-shadow: 0 6px 18px rgba(74, 21, 25, 0.08);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.ahilya-ref-circle-card:hover .ahilya-ref-circle-frame {
+  border-color: #B5471B;
+  box-shadow: 0 12px 24px rgba(74, 21, 25, 0.16);
+}
+
+.ahilya-ref-circle-img {
+  width: 96%;
+  height: 96%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-ref-circle-card:hover .ahilya-ref-circle-img {
+  transform: scale(1.06);
+}
+
+.ahilya-ref-circle-label {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #3D211A;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.ahilya-ref-circle-card:hover .ahilya-ref-circle-label {
+  color: #B5471B;
+}
+
+/* Quick Price & Occasion Cards */
+.ahilya-quick-band {
+  padding: 20px 0 16px 0;
+  background: var(--cream);
+}
+
+/* Trending Collection Band Below Quick Cards */
+.ahilya-trending-band {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cream-dark);
+  border-top: var(--border-gold-30);
+  border-bottom: var(--border-gold-30);
+}
+
+.ahilya-trending-mandala {
+  position: absolute;
+  top: 50%;
+  height: 92%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+.ahilya-trending-mandala--left {
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.ahilya-trending-mandala--right {
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+@media (max-width: 767px) {
+  .ahilya-trending-mandala {
+    height: 55%;
+    opacity: 0.45;
+  }
+}
+
+.ahilya-trending-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  justify-items: center;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .ahilya-trending-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ahilya-trending-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.ahilya-trending-pop-card {
+  display: block;
+  width: 100%;
+  max-width: 130px;
+  aspect-ratio: 216 / 276;
+  position: relative;
+  transition: transform var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-trending-pop-card:hover {
+  transform: translateY(-4px);
+}
+
+.ahilya-pop-circle-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brand-primary);
+  box-shadow: inset 0 0 0 2px rgba(200, 153, 58, 0.35), var(--shadow-card);
+  z-index: 1;
+  transition: border-color var(--duration-smooth) var(--ease-standard),
+    box-shadow var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-trending-pop-card:hover .ahilya-pop-circle-bg {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ahilya-pop-figure-clip {
+  position: absolute;
+  top: -22px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border-radius: 0 0 50% 50% / 0 0 36.05% 36.05%;
+  overflow: hidden;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.ahilya-pop-figure-img {
+  width: 106%;
+  max-width: none;
+  height: 106%;
+  margin-top: 20px;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transform: translateY(-5%);
+  transform-origin: center 65%;
+  transition: transform var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-trending-pop-card:hover .ahilya-pop-figure-img {
+  transform: translateY(-5%) scale(1.035);
+}
+
+.ahilya-pop-scrim-overlay {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  width: calc(100% - 4px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ahilya-circle-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(38, 20, 12, 0.78) 0%,
+    rgba(38, 20, 12, 0.25) 28%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.ahilya-circle-title {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 10px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  color: var(--cream);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+
+/* ==========================================================================
+   Unique Split Royal Arch Hero (HomePage)
+   ========================================================================== */
+
+.ahilya-hero-luxury {
+  min-height: 600px;
+  padding-top: 100px;
+  padding-bottom: 40px;
+  background-color: #23140F;
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-luxury {
+    aspect-ratio: auto;
+    min-height: 640px;
+    padding-top: 108px;
+    padding-bottom: 56px;
+  }
+}
+
+.ahilya-hero-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(8px) saturate(1.08);
+  transform: scale(1.06);
+  opacity: 0.36;
+}
+
+.ahilya-hero-luxury-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 45%, rgba(181, 71, 27, 0.28), transparent 55%),
+    linear-gradient(120deg, rgba(34, 19, 14, 0.94) 0%, rgba(51, 33, 26, 0.86) 55%, rgba(34, 19, 14, 0.92) 100%);
+}
+
+.ahilya-hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(242, 214, 139, 0.45);
+  background-color: rgba(255, 247, 234, 0.08);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.ahilya-hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold-light);
+}
+
+.ahilya-hero-italic-gold {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.ahilya-hero-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(200, 153, 58, 0.3);
+  width: 100%;
+  max-width: 480px;
+}
+
+.ahilya-prov-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.ahilya-prov-num {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--gold-light);
+}
+
+.ahilya-prov-divider {
+  width: 1px;
+  height: 32px;
+  background-color: rgba(200, 153, 58, 0.35);
+}
+
+/* Right Showcase: Royal Arch + Floating Card + Heritage Seal */
+.ahilya-hero-showcase {
+  position: relative;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 12px 16px 24px 16px;
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-showcase {
+    max-width: 470px;
+    padding: 8px 24px 28px 40px;
+  }
+}
+
+.ahilya-hero-arch-outer {
+  padding: 10px;
+  border-radius: 220px 220px 14px 14px;
+  border: 1px solid rgba(242, 214, 139, 0.55);
+  background: linear-gradient(180deg, rgba(200, 153, 58, 0.18), rgba(255, 247, 234, 0.04));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  transition: border-color var(--duration-smooth) var(--ease-standard),
+    transform var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-hero-arch-outer:hover {
+  border-color: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.ahilya-hero-arch-inner {
+  overflow: hidden;
+  border-radius: 210px 210px 10px 10px;
+  border: 1px solid rgba(242, 214, 139, 0.35);
+  aspect-ratio: 4 / 5;
+  background-color: var(--deep-brown);
+}
+
+.ahilya-hero-arch-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-hero-arch-outer:hover .ahilya-hero-arch-inner img {
+  transform: scale(1.04);
+}
+
+/* Heritage Gold Seal */
+.ahilya-hero-seal {
+  position: absolute;
+  top: 18px;
+  right: 4px;
+  width: 86px;
+  height: 86px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #EBC772 0%, #B7872E 100%);
+  color: var(--deep-brown);
+  padding: 5px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+}
+
+.ahilya-seal-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  border: 1px dashed rgba(51, 33, 26, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ahilya-seal-top {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.ahilya-seal-year {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+
+.ahilya-seal-bottom {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Floating Secondary Lookbook Card */
+.ahilya-hero-float-card {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 132px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface-white);
+  border: 1px solid rgba(200, 153, 58, 0.65);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+  z-index: 4;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-hero-float-card:hover {
+  transform: translateY(-4px);
+}
+
+.ahilya-hero-float-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--cream-dark);
+}
+
+.ahilya-hero-float-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ahilya-hero-float-meta {
+  padding: 8px 10px;
+}
+
+/* Floating Glass Atelier Tag */
+.ahilya-hero-atelier-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-card);
+  background-color: rgba(34, 19, 14, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(242, 214, 139, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-hero-atelier-tag:hover {
+  border-color: var(--gold-light);
+  background-color: var(--brand-primary);
+}
+
+
+/* ==========================================================================
+   Royal Saffron-Umber Full Showcase (Same-to-Same Reference Architecture)
+   ========================================================================== */
+
+.ahilya-royal-showcase {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(181, 71, 27, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 15% 65%, rgba(200, 153, 58, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #1D0F0A 0%, #26140D 45%, #1A0D08 100%);
+  color: var(--cream);
+  border-bottom: 2px solid rgba(200, 153, 58, 0.5);
+  overflow: hidden;
+}
+
+.ahilya-triple-hero {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #160A06 0%, #1D0F0A 100%);
+  overflow: hidden;
+}
+
+.ahilya-hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.ahilya-hero-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 290px;
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-media-wrap {
+    aspect-ratio: auto;
+    height: clamp(480px, 80vh, 820px);
+  }
+}
+
+.ahilya-hero-panoramic-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 26% 20%;
+  display: block;
+  opacity: 0;
+  transform: none;
+  filter: contrast(1.03) saturate(1.04);
+  transition: opacity 1600ms cubic-bezier(0.37, 0, 0.63, 1);
+  will-change: opacity;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ahilya-hero-panoramic-img.is-active {
+  opacity: 1;
+  transform: none;
+  z-index: 0;
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-panoramic-img {
+    object-position: 26% 20%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-hero-panoramic-img {
+    transition: opacity 400ms ease;
+    transform: none;
+  }
+}
+
+/* No dark vignette — keep hero background image sharp and unobstructed */
+.ahilya-hero-media-wrap::before {
+  content: none;
+}
+
+.ahilya-hero-arch-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 24px 16px 36px 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background: linear-gradient(180deg, #1D0F0A 0%, #24120B 100%);
+}
+
+@media (min-width: 992px) {
+  .ahilya-hero-arch-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 64px 2% 48px 2%;
+    grid-template-columns: 24.5% 1fr 24.5%;
+    gap: 0;
+    align-items: center;
+    background: transparent;
+  }
+}
+
+.ahilya-arch-col-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+  border: 1px solid rgba(200, 153, 58, 0.35);
+  border-radius: 4px;
+  background: rgba(24, 12, 8, 0.65);
+}
+
+.ahilya-arch-col-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid rgba(200, 153, 58, 0.35);
+  border-radius: 4px;
+  background: rgba(24, 12, 8, 0.65);
+}
+
+.ahilya-arch-col-center-spacer {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .ahilya-arch-col-left {
+    padding: 4% 6% 0 11%;
+    border: none;
+    background: transparent;
+  }
+
+  .ahilya-arch-col-center-spacer {
+    display: block;
+    height: 100%;
+  }
+
+  .ahilya-arch-col-right {
+    padding: 0 10% 4% 6%;
+    border: none;
+    background: transparent;
+  }
+}
+
+.ahilya-hero-display-title {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, min(2.9vw, 4.8vh), 48px);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--cream);
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-hero-subcopy {
+  font-family: var(--font-sans);
+  font-size: clamp(12px, min(0.95vw, 1.85vh), 15px);
+  line-height: 1.45;
+  color: rgba(255, 247, 234, 0.85);
+  margin: 0 0 16px 0;
+  max-width: 260px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.ahilya-arch-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(242, 214, 139, 0.68);
+  background-color: rgba(22, 10, 6, 0.62);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  white-space: nowrap;
+  width: fit-content;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-arch-outline-btn:hover {
+  background-color: var(--brand-primary);
+  border-color: var(--gold-light);
+  color: var(--cream);
+}
+
+.ahilya-arch-right-title {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, min(1.65vw, 2.9vh), 25px);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* Heading with Flanking Gold Lines */
+.ahilya-lines-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.ahilya-lines-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 153, 58, 0.65),
+    transparent
+  );
+}
+
+.ahilya-royal-section-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 5-Column Shop by Category (Reference Vertical Overlay Cards) */
+.ahilya-category-5grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .ahilya-category-5grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .ahilya-category-5grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.ahilya-royal-cat-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4.2;
+  border-radius: 2px;
+  border: 1px solid rgba(200, 153, 58, 0.45);
+  overflow: hidden;
+  background-color: #160B07;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: border-color var(--duration-smooth) var(--ease-standard),
+    transform var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-royal-cat-card:hover {
+  border-color: var(--gold-light);
+  transform: translateY(-4px);
+}
+
+.ahilya-royal-cat-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform var(--duration-smooth) var(--ease-standard);
+}
+
+.ahilya-royal-cat-card:hover img {
+  transform: scale(1.05);
+}
+
+.ahilya-royal-cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(19, 10, 6, 0.94) 0%,
+    rgba(19, 10, 6, 0.56) 36%,
+    transparent 62%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 14px;
+}
+
+.ahilya-royal-cat-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.ahilya-royal-cat-cta {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--gold-light);
+  letter-spacing: 0.4px;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 5-Column Best Sellers Grid */
+.ahilya-bestsellers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 576px) {
+  .ahilya-bestsellers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 992px) {
+  .ahilya-bestsellers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .ahilya-bestsellers-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Exclusive Collection ("Crafted for Every Occasion") Banner */
+.ahilya-occasion-band {
+  border-top: 1px solid rgba(200, 153, 58, 0.34);
+  border-bottom: 1px solid rgba(200, 153, 58, 0.34);
+  background:
+    radial-gradient(circle at 22% 50%, rgba(181, 71, 27, 0.22), transparent 55%),
+    rgba(20, 10, 7, 0.55);
+}
+
+.ahilya-occasion-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .ahilya-occasion-grid {
+    grid-template-columns: 1.08fr 0.96fr 0.96fr;
+    gap: 32px;
+  }
+}
+
+.ahilya-occasion-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  aspect-ratio: 4 / 3;
+}
+
+.ahilya-occasion-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ahilya-occasion-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(26, 13, 8, 0.2) 0%,
+    transparent 35%,
+    transparent 68%,
+    rgba(26, 13, 8, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.ahilya-occasion-box {
+  border: 1px solid rgba(200, 153, 58, 0.45);
+  border-radius: 3px;
+  background: rgba(29, 15, 10, 0.72);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ahilya-occasion-feat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ahilya-occasion-icon-ring {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(242, 214, 139, 0.55);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ahilya-occasion-icon-ring .material-symbols-outlined {
+  font-size: 19px;
+}
+
+/* Bottom 3-Column Reference Trust Strip */
+.ahilya-royal-trust-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .ahilya-royal-trust-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+.ahilya-royal-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 18px;
+}
+
+@media (min-width: 768px) {
+  .ahilya-royal-trust-item + .ahilya-royal-trust-item {
+    border-left: 1px solid rgba(200, 153, 58, 0.3);
+  }
+}
+
+/* ==========================================================================
+   Floral Watercolor Auto-Scrolling Single Testimonial Section (HomePage)
+   ========================================================================== */
+
+/* Traditional Heritage Title Typography Across HomePage */
+.ahilya-home-page .typo-h2,
+.ahilya-home-page .typo-h3,
+.ahilya-home-page .ahilya-hero-display-title,
+.ahilya-home-page .ahilya-arch-right-title,
+.ahilya-home-page .ahilya-royal-section-title,
+.ahilya-home-page .ahilya-quick-label,
+.ahilya-home-page .ahilya-circle-title,
+.ahilya-home-page .ahilya-bs-title,
+.ahilya-home-page .ahilya-testimonial-author {
+  font-family: var(--font-traditional);
+  letter-spacing: 0.04em;
+}
+
+.ahilya-home-page .ahilya-circle-title {
+  font-size: 16px;
+  letter-spacing: 0.05em;
+}
+
+.ahilya-home-page .ahilya-quick-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ahilya-home-page .ahilya-bs-title {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.ahilya-bestsellers-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.ahilya-bs-sparkle {
+  color: var(--gold);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ahilya-home-page .ahilya-bestsellers-swash-title {
+  font-family: var(--font-traditional);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #F7E6C8;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.ahilya-testimonial-floral-band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #FFF7EA;
+  border-top: var(--border-gold-30);
+  border-bottom: var(--border-gold-30);
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .ahilya-testimonial-floral-band {
+    min-height: 410px;
+  }
+}
+
+.ahilya-testimonial-floral-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ahilya-testimonial-connoisseurs-bg {
+  object-position: left center;
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-testimonial-connoisseurs-bg {
+    object-position: 18% center;
+    opacity: 0.42;
+  }
+}
+
+.ahilya-testimonial-stage {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ahilya-testimonial-carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ahilya-testimonial-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.ahilya-testimonial-track {
+  display: flex;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ahilya-testimonial-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ahilya-testimonial-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--gold);
+}
+
+.ahilya-testimonial-stars .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.ahilya-testimonial-hero-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--deep-brown);
+  max-width: 620px;
+}
+
+.ahilya-testimonial-author {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--deep-brown);
+  line-height: 1.25;
+}
+
+.ahilya-testimonial-saree {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-primary);
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+.ahilya-testimonial-nav {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 153, 58, 0.65);
+  background-color: rgba(255, 253, 247, 0.85);
+  color: var(--deep-brown);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-testimonial-nav:hover {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--cream);
+}
+
+.ahilya-testimonial-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ahilya-testimonial-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold);
+  background-color: transparent;
+  cursor: pointer;
+  transition: width var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ahilya-testimonial-dot.is-active {
+  width: 24px;
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+/* ==========================================================================
+   Shop All Page — Royal Maroon 4-Arch Scalloped Gallery & Animations
+   ========================================================================== */
+
+@keyframes ahilyaArchRise {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ahilyaEmblemFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 6px));
+  }
+}
+
+@keyframes ahilyaCardFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ahilya-shop-arch-hero {
+  position: relative;
+  width: 100%;
+  padding-top: 96px;
+  padding-bottom: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(181, 71, 27, 0.25) 0%, transparent 55%),
+    linear-gradient(180deg, #6E2221 0%, #581A18 55%, #441210 100%);
+}
+
+.ahilya-shop-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+@media (min-width: 992px) {
+  .ahilya-shop-arch-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.ahilya-shop-arch-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 260 / 365;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  animation: ahilyaArchRise 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms ease;
+}
+
+.ahilya-shop-arch-card:hover {
+  transform: translateY(-6px);
+}
+
+.ahilya-shop-arch-card.is-active {
+  filter: drop-shadow(0 0 18px rgba(242, 214, 139, 0.35));
+}
+
+.ahilya-scalloped-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  transition: filter 320ms ease;
+}
+
+.ahilya-shop-arch-card:hover .ahilya-scalloped-arch-svg path,
+.ahilya-shop-arch-card.is-active .ahilya-scalloped-arch-svg path {
+  stroke: rgba(242, 214, 139, 0.85);
+  stroke-width: 2.2;
+}
+
+.ahilya-shop-arch-portrait-wrap {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 10%;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ahilya-shop-arch-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: center bottom;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-shop-arch-card:hover .ahilya-shop-arch-portrait {
+  transform: scale(1.06);
+}
+
+.ahilya-shop-arch-caption {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  padding: 28px 10px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    to top,
+    rgba(24, 5, 4, 0.92) 0%,
+    rgba(24, 5, 4, 0.56) 55%,
+    transparent 100%
+  );
+  z-index: 2;
+  opacity: 0.92;
+  transform: translateY(6px);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease;
+}
+
+.ahilya-shop-arch-card:hover .ahilya-shop-arch-caption,
+.ahilya-shop-arch-card.is-active .ahilya-shop-arch-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ahilya-shop-arch-sub {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.ahilya-shop-arch-name {
+  font-family: var(--font-traditional);
+  font-size: clamp(13px, 1.25vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.ahilya-shop-arch-cta {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-top: 4px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.ahilya-shop-arch-card:hover .ahilya-shop-arch-cta,
+.ahilya-shop-arch-card.is-active .ahilya-shop-arch-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Centered Floating Brand Emblem */
+.ahilya-shop-arch-emblem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 22px;
+  border-radius: var(--radius-card);
+  background: rgba(42, 10, 8, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 214, 139, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  z-index: 4;
+  pointer-events: none;
+  animation: ahilyaEmblemFloat 4.5s ease-in-out infinite;
+}
+
+.ahilya-shop-emblem-title {
+  font-family: var(--font-traditional);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.ahilya-shop-emblem-sub {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+}
+
+/* Interactive Quick Weave Chips */
+.ahilya-shop-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ahilya-shop-chip {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 153, 58, 0.5);
+  background-color: var(--surface-white);
+  color: var(--deep-brown);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.ahilya-shop-chip:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: translateY(-2px);
+}
+
+.ahilya-shop-chip.is-active {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--cream);
+}
+
+/* Staggered Catalog Product Card Entrance */
+.ahilya-catalog-card-anim {
+  opacity: 0;
+  animation: ahilyaCardFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-shop-arch-card,
+  .ahilya-shop-arch-emblem,
+  .ahilya-catalog-card-anim,
+  .ahilya-arch-product-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Unified Double-Gold Mughal Arch Product Cards (/shop-all Exact Reference)
+   ========================================================================== */
+
+.ahilya-mughal-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 300 / 470;
+  background: transparent;
+  filter: drop-shadow(0 8px 18px rgba(74, 14, 18, 0.14));
+  opacity: 0;
+  animation: ahilyaArchRise 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms ease;
+}
+
+.ahilya-mughal-card:hover {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 16px 30px rgba(74, 14, 18, 0.26));
+}
+
+.ahilya-mughal-unified-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ahilya-mughal-svg-img {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-mughal-card:hover .ahilya-mughal-svg-img {
+  transform: scale(1.055);
+}
+
+.ahilya-mughal-gold-stroke {
+  transition: stroke-width 280ms ease;
+}
+
+.ahilya-mughal-card:hover .ahilya-mughal-gold-stroke {
+  stroke-width: 3.1;
+}
+
+.ahilya-mughal-arch-hitarea {
+  position: absolute;
+  top: 0;
+  left: 3%;
+  right: 3%;
+  height: 66.4%;
+  z-index: 2;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+
+/* Content overlaid cleanly inside the exact maroon SVG panel (y=312..461) */
+.ahilya-mughal-overlay-panel {
+  position: absolute;
+  top: 66.6%;
+  bottom: 2.1%;
+  left: 4.2%;
+  right: 4.2%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 5.5% 4% 4.5% 4%;
+}
+
+.ahilya-mughal-weave {
+  font-family: var(--font-sans);
+  font-size: clamp(9.5px, 0.8vw, 11px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #F5D26B;
+  line-height: 1.1;
+}
+
+.ahilya-mughal-title-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+}
+
+.ahilya-mughal-title {
+  font-family: var(--font-traditional);
+  font-size: clamp(12.5px, 1.08vw, 15.5px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 200ms ease;
+}
+
+.ahilya-mughal-title:hover {
+  color: #F5DC93;
+}
+
+.ahilya-mughal-price-row {
+  line-height: 1;
+}
+
+.ahilya-mughal-price {
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.55vw, 22px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F7CE54;
+}
+
+.ahilya-mughal-mrp {
+  font-size: clamp(12px, 1vw, 14.5px);
+  font-weight: 400;
+  color: rgba(235, 224, 218, 0.68);
+}
+
+.ahilya-mughal-cart-btn {
+  width: 100%;
+  height: clamp(32px, 2.7vw, 39px);
+  padding: 0 13px;
+  border-radius: 5px;
+  border: 1.15px solid #E5BC5B;
+  background-color: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 0.8vw, 11.5px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.ahilya-mughal-cart-btn .material-symbols-outlined {
+  font-size: clamp(16px, 1.35vw, 19px);
+  color: #F5CE5E;
+  transition: color 220ms ease;
+}
+
+.ahilya-mughal-cart-btn:hover,
+.ahilya-mughal-cart-btn.is-added {
+  background-color: var(--brand-primary);
+  border-color: #FAE4A2;
+  color: #FFFFFF;
+}
+
+.ahilya-mughal-cart-btn:hover .material-symbols-outlined,
+.ahilya-mughal-cart-btn.is-added .material-symbols-outlined {
+  color: #FFFDF8;
+}
+
+.ahilya-arch-heart-btn {
+  position: absolute;
+  bottom: 35.6%;
+  right: 6.2%;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(245, 210, 107, 0.8);
+  background-color: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(6px);
+  color: #560B11;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 3px 10px rgba(59, 5, 9, 0.22);
+  transition: background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.ahilya-arch-heart-btn .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.ahilya-arch-heart-btn:hover,
+.ahilya-arch-heart-btn.is-active {
+  background-color: #560B11;
+  border-color: #F8E29D;
+  color: #F7CE54;
+  transform: scale(1.08);
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-mughal-overlay-panel {
+    padding: 4px 8px 6px;
+    gap: 2px;
+  }
+
+  .ahilya-mughal-weave {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+
+  .ahilya-mughal-title {
+    font-size: 10px;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+  }
+
+  .ahilya-mughal-price {
+    font-size: 13.5px;
+  }
+
+  .ahilya-mughal-mrp {
+    font-size: 10.5px;
+  }
+
+  .ahilya-mughal-cart-btn {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 9px;
+    letter-spacing: 0.9px;
+  }
+
+  .ahilya-mughal-cart-btn .material-symbols-outlined {
+    font-size: 13px;
+  }
+
+  .ahilya-arch-heart-btn {
+    width: 26px;
+    height: 26px;
+    bottom: 35.8%;
+    right: 6.5%;
+  }
+
+  .ahilya-arch-heart-btn .material-symbols-outlined {
+    font-size: 14px;
+  }
+}
+
+/* 4-Column Desktop Arch Card Typography & Button Scaling */
+@media (min-width: 992px) {
+  .ahilya-mughal-overlay-panel {
+    padding: 4% 6% 4.8%;
+    gap: 2px;
+  }
+
+  .ahilya-mughal-weave {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+  }
+
+  .ahilya-mughal-title {
+    font-size: clamp(10.5px, 0.86vw, 12.5px);
+    line-height: 1.18;
+  }
+
+  .ahilya-mughal-price {
+    font-size: clamp(14px, 1.12vw, 16.5px);
+  }
+
+  .ahilya-mughal-mrp {
+    font-size: clamp(10.5px, 0.82vw, 12px);
+  }
+
+  .ahilya-mughal-cart-btn {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+  }
+
+  .ahilya-mughal-cart-btn .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  .ahilya-arch-heart-btn {
+    width: 28px;
+    height: 28px;
+    bottom: 35.8%;
+    right: 6.5%;
+  }
+
+  .ahilya-arch-heart-btn .material-symbols-outlined {
+    font-size: 15px;
+  }
+}
+
+.ahilya-arch-badge {
+  position: absolute;
+  top: 22%;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(255, 247, 234, 0.94);
+  color: #520A10;
+  border: 1px solid rgba(200, 153, 58, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-mughal-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   /shop-all 25vh Festive Collection Courtyard Hero Banner
+   ========================================================================== */
+
+.ahilya-festive-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(275px, 34vh, 345px);
+  padding-top: 66px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 90% at 50% 30%, #F8CFA8 0%, #E7A078 44%, #C46A47 78%, #8F3E23 100%);
+  border-bottom: 2px solid rgba(200, 153, 58, 0.55);
+  box-shadow: 0 10px 28px rgba(74, 24, 14, 0.16);
+}
+
+.ahilya-festive-sun-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 38%, rgba(255, 226, 158, 0.38) 0%, transparent 28%),
+    radial-gradient(circle at 88% 38%, rgba(255, 226, 158, 0.38) 0%, transparent 28%),
+    radial-gradient(ellipse 38% 72% at 50% 18%, rgba(255, 246, 222, 0.55) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Terracotta Diamond Jaali Lattice Wall Panels */
+.ahilya-festive-jaali {
+  position: absolute;
+  top: 22px;
+  height: 76px;
+  width: 28%;
+  opacity: 0.42;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(114, 38, 22, 0.55) 14px 20px),
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(114, 38, 22, 0.55) 14px 20px);
+  border-top: 4px solid rgba(114, 38, 22, 0.48);
+  border-bottom: 4px solid rgba(114, 38, 22, 0.48);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ahilya-festive-jaali-left {
+  left: 0;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+.ahilya-festive-jaali-right {
+  right: 0;
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+/* Vertical Warm Twinkling Fairy Light Strands */
+.ahilya-fairy-strand {
+  position: absolute;
+  top: 0;
+  bottom: 12%;
+  width: 4px;
+  background-image: radial-gradient(circle, #FFF8DC 0%, #FFE082 42%, rgba(255, 213, 102, 0) 72%);
+  background-size: 4px 22px;
+  background-repeat: repeat-y;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.95));
+  animation: ahilyaTwinkle 2.8s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ahilya-fairy-left-1 { left: 2.2%; animation-delay: 0s; }
+.ahilya-fairy-left-2 { left: 10.6%; animation-delay: 0.8s; opacity: 0.72; }
+.ahilya-fairy-right-1 { right: 10.6%; animation-delay: 0.4s; opacity: 0.72; }
+.ahilya-fairy-right-2 { right: 2.2%; animation-delay: 1.2s; }
+
+@keyframes ahilyaTwinkle {
+  0% { opacity: 0.52; }
+  100% { opacity: 1; }
+}
+
+.ahilya-festive-decor-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ahilya-diya-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ahilyaDiyaSway 4.2s ease-in-out infinite alternate;
+}
+
+.ahilya-diya-delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes ahilyaDiyaSway {
+  0% { transform: rotate(-1.6deg); }
+  100% { transform: rotate(1.6deg); }
+}
+
+/* Layered Transparent PNG Saree Models */
+.ahilya-festive-models {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ahilya-festive-model-img {
+  height: 100%;
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 6px 18px rgba(74, 24, 14, 0.28));
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-model-center-left {
+  height: 102%;
+  margin-right: -28px;
+  z-index: 4;
+}
+
+.ahilya-model-center-right {
+  height: 100%;
+  margin-left: -28px;
+  z-index: 3;
+}
+
+.ahilya-model-outer-left {
+  height: 92%;
+  margin-right: -22px;
+  opacity: 0.96;
+  z-index: 2;
+}
+
+.ahilya-model-outer-right {
+  height: 92%;
+  margin-left: -22px;
+  opacity: 0.96;
+  z-index: 2;
+}
+
+.ahilya-festive-hero:hover .ahilya-model-center-left {
+  transform: scale(1.035) translateY(-2px);
+}
+
+.ahilya-festive-hero:hover .ahilya-model-center-right {
+  transform: scale(1.03) translateY(-2px);
+}
+
+/* Bottom Scrim & Ivory Serif Title with Gold Filigree Flourishes */
+.ahilya-festive-bottom-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44%;
+  background: linear-gradient(
+    to top,
+    rgba(61, 18, 12, 0.84) 0%,
+    rgba(74, 24, 14, 0.36) 55%,
+    rgba(74, 24, 14, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.ahilya-festive-title-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+.ahilya-festive-title {
+  font-family: var(--font-traditional);
+  font-size: clamp(22px, 2.7vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FFFDF8;
+  margin: 0;
+  line-height: 1.05;
+  text-shadow: 0 2px 12px rgba(42, 10, 8, 0.65);
+  white-space: nowrap;
+}
+
+.ahilya-festive-flourish {
+  width: clamp(46px, 8vw, 106px);
+  height: 20px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 4px rgba(42, 10, 8, 0.55));
+}
+
+.ahilya-flourish-flip {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-festive-hero {
+    height: 255px;
+    padding-top: 60px;
+  }
+
+  .ahilya-model-center-left {
+    margin-right: -34px;
+  }
+
+  .ahilya-model-center-right {
+    margin-left: -34px;
+  }
+
+  .ahilya-festive-title-wrap {
+    gap: 8px;
+    bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-fairy-strand,
+  .ahilya-diya-sway {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   /shop-all Unique Royal Heritage Filter Sidebar
+   ========================================================================== */
+
+.ahilya-shop-catalog-section {
+  max-width: 100%;
+  padding-top: 38px;
+  padding-bottom: 72px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+@media (min-width: 992px) {
+  .ahilya-shop-page .ahilya-shop-catalog-section {
+    max-width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .ahilya-shop-layout-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ahilya-shop-sidebar-col {
+    width: 250px;
+    flex: 0 0 250px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .ahilya-shop-main-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .ahilya-shop-products-grid {
+    --bs-gutter-x: 16px;
+    --bs-gutter-y: 20px;
+  }
+}
+
+.ahilya-filter-sidebar {
+  position: sticky;
+  top: 86px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 0 !important;
+  background: #FFF9EE;
+  border: 1.5px solid #C8993A;
+  box-shadow:
+    0 0 0 3px #FFFDF8,
+    0 0 0 4.5px rgba(200, 153, 58, 0.55),
+    0 12px 30px rgba(74, 14, 18, 0.12);
+}
+
+/* Top Catalog Bar (Showing count + Sort by) */
+.ahilya-catalog-sticky-bar {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(255, 248, 236, 0.96);
+  border: 1px solid rgba(200, 135, 30, 0.38);
+  box-shadow: 0 6px 18px rgba(31, 20, 12, 0.06);
+}
+
+/* Dropdown Accordion Toggle inside Refine Sidebar */
+.ahilya-royal-acc-btn {
+  width: 100%;
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ahilya-royal-mini-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ahilya-royal-chevron {
+  font-size: 19px;
+  color: var(--gold);
+  transition: transform 200ms ease;
+}
+
+.ahilya-royal-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.ahilya-royal-filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  background: linear-gradient(135deg, #5A0C12 0%, #3C060A 100%);
+  border-bottom: 2px solid #E5BC5B;
+}
+
+.ahilya-royal-head-icon {
+  font-size: 20px;
+  color: #F5CE5E;
+}
+
+.ahilya-royal-head-title {
+  font-family: var(--font-traditional);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFDF8;
+}
+
+.ahilya-royal-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: #F5CE5E;
+  color: #3C060A;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ahilya-royal-clear-btn {
+  border: 1px solid rgba(245, 206, 94, 0.55);
+  background: transparent;
+  color: #F5DC93;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+
+.ahilya-royal-clear-btn:hover:not(:disabled) {
+  background-color: #F5CE5E;
+  color: #3C060A;
+}
+
+.ahilya-royal-clear-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.ahilya-royal-filter-body {
+  padding: 16px 18px 18px 18px;
+}
+
+.ahilya-royal-group {
+  margin: 0 0 16px 0;
+  padding: 0 0 16px 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(200, 153, 58, 0.45);
+}
+
+.ahilya-royal-group-last {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ahilya-royal-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 11px;
+  font-family: var(--font-traditional);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #520A10;
+}
+
+.ahilya-royal-diamond {
+  color: #C8993A;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Interactive Heritage Pill Chips */
+.ahilya-royal-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ahilya-royal-chip {
+  border: 1px solid rgba(200, 153, 58, 0.55);
+  background-color: #FFFDF8;
+  color: #3E261C;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 180ms ease;
+}
+
+.ahilya-royal-chip:hover {
+  border-color: #560B11;
+  background-color: #F7EAD3;
+  transform: translateY(-1px);
+}
+
+.ahilya-royal-chip.is-active {
+  background: linear-gradient(135deg, #5A0C12 0%, #3C060A 100%);
+  border-color: #E5BC5B;
+  color: #F8E29D;
+  box-shadow: 0 4px 10px rgba(74, 14, 18, 0.22);
+}
+
+/* Tactile Gemstone Color Swatches */
+.ahilya-royal-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 6px;
+}
+
+.ahilya-royal-swatch-item {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.ahilya-royal-swatch-item:hover {
+  background-color: rgba(200, 153, 58, 0.12);
+  transform: translateY(-1px);
+}
+
+.ahilya-royal-swatch-item.is-active {
+  background-color: rgba(86, 11, 17, 0.08);
+  border-color: rgba(200, 153, 58, 0.7);
+}
+
+.ahilya-royal-swatch-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(51, 33, 26, 0.24);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(51, 33, 26, 0.14);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.ahilya-royal-swatch-item.is-active .ahilya-royal-swatch-dot {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 2px #FFF9EE,
+    0 0 0 4px #560B11;
+}
+
+.ahilya-royal-swatch-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #4A3228;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Hoverable Heritage Checkbox Rows */
+.ahilya-royal-check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  color: #4A3228;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.ahilya-royal-check-row:hover {
+  background-color: rgba(200, 153, 58, 0.12);
+}
+
+.ahilya-royal-check-row.is-active {
+  background-color: rgba(86, 11, 17, 0.08);
+  border-color: rgba(200, 153, 58, 0.45);
+  color: #3C060A;
+  font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-filter-sidebar {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   /collections Exact 4-Arch Royal Wine-Maroon Hero
+   ========================================================================== */
+
+.ahilya-col-arch-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 66vh, 620px);
+  padding: 76px clamp(12px, 2.5vw, 36px) 0 clamp(12px, 2.5vw, 36px);
+  background: linear-gradient(180deg, #6A2126 0%, #57171B 52%, #471014 100%);
+  border-bottom: 2px solid rgba(229, 188, 91, 0.85);
+  box-shadow: 0 10px 30px rgba(36, 4, 6, 0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Subtle Royal Woven Brocade/Damask Gold Motif Wallpaper */
+.ahilya-col-brocade-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 8 C46 20 56 24 56 34 C56 44 46 48 40 58 C34 48 24 44 24 34 C24 24 34 20 40 8 Z' fill='none' stroke='%23F5CE5E' stroke-width='1.1'/%3E%3Ccircle cx='40' cy='34' r='4' fill='%23F5CE5E' opacity='0.6'/%3E%3Cpath d='M0 40 L8 32 L16 40 L8 48 Z M64 40 L72 32 L80 40 L72 48 Z' fill='none' stroke='%23E5BC5B' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Warm Golden Ambient Vignette / Overhead Glow */
+.ahilya-col-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 55% at 50% 0%, rgba(248, 214, 130, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 45% at 50% 100%, rgba(20, 2, 4, 0.45) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ahilya-col-arch-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 22px);
+  align-items: flex-end;
+}
+
+.ahilya-col-arch-col {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  animation: ahilyaArchRise 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ahilya-col-arch-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ahilya-col-arch-model {
+  position: relative;
+  z-index: 2;
+  height: 92%;
+  max-width: 106%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 8px 22px rgba(24, 4, 6, 0.55));
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-col-arch-col:hover .ahilya-col-arch-model {
+  transform: scale(1.04) translateY(-4px);
+}
+
+@media (max-width: 767.98px) {
+  .ahilya-col-arch-hero {
+    height: auto;
+    min-height: 440px;
+    padding-top: 78px;
+  }
+
+  .ahilya-col-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ahilya-col-arch-col {
+    height: 215px;
+  }
+
+  .ahilya-col-arch-model {
+    height: 94%;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-col-arch-col {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Product Details Page — Clean, Sorted Royal Atelier Layout
+   ========================================================================== */
+
+.ahilya-pdp-page {
+  padding-top: 18px;
+  padding-bottom: 64px;
+}
+
+/* ==========================================================================
+   Viewport-Locked Product Stage + Amazon-Style Hover Zoom
+   ========================================================================== */
+
+.ahilya-pdp-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.88fr);
+  gap: clamp(24px, 3.5vw, 52px);
+  align-items: center;
+  min-height: 520px;
+}
+
+.ahilya-pdp-gallery-col {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  height: clamp(500px, 72vh, 660px);
+  min-height: 0;
+}
+
+.ahilya-pdp-vthumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 78px;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.ahilya-pdp-vthumb {
+  width: 78px;
+  height: calc((100% - 86px) / 4);
+  min-height: 66px;
+  max-height: 108px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 160, 42, 0.34);
+  background: #160F0A;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.ahilya-pdp-vthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ahilya-pdp-vthumb.is-active {
+  border-color: #D4A02A;
+  box-shadow: 0 0 0 2px rgba(212, 160, 42, 0.45);
+}
+
+.ahilya-pdp-vthumb-next {
+  width: 36px;
+  height: 36px;
+  margin: auto auto 4px auto;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 160, 42, 0.48);
+  background: #160F0A;
+  color: #D4A02A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.ahilya-pdp-vthumb-next:hover {
+  background-color: rgba(212, 160, 42, 0.16);
+  transform: translateY(2px);
+}
+
+.ahilya-pdp-vthumb-next .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.ahilya-pdp-main-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #160F0A;
+  border: 1px solid rgba(212, 160, 42, 0.42);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  cursor: crosshair;
+}
+
+.ahilya-pdp-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ahilya-pdp-lens {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  border: 1.5px solid #F5CE5E;
+  background-color: rgba(255, 248, 225, 0.24);
+  box-shadow: 0 0 0 1px rgba(60, 6, 10, 0.35), 0 8px 20px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+.ahilya-pdp-zoom-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(200, 153, 58, 0.45);
+  color: #3C060A;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.ahilya-pdp-zoom-hint .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* Right Details Column + Floating Amazon Zoom Pane */
+.ahilya-pdp-details-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+}
+
+.ahilya-pdp-amazon-zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 16px;
+  background-color: #FFFDF8;
+  background-repeat: no-repeat;
+  background-size: 265% auto;
+  border: 1.5px solid #C8993A;
+  box-shadow: 0 20px 44px rgba(59, 5, 9, 0.24);
+  pointer-events: none;
+}
+
+.ahilya-pdp-clean-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ahilya-pdp-badge-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: #160F0A;
+  border: 1px solid rgba(212, 160, 42, 0.52);
+  color: #D4A02A;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.ahilya-pdp-ref-title {
+  font-family: var(--font-traditional);
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #F7E6C8;
+  margin: 0;
+}
+
+.ahilya-pdp-stars .material-symbols-outlined {
+  font-size: 18px;
+  color: #D4A02A;
+}
+
+.ahilya-pdp-review-link {
+  font-size: 13.5px;
+  color: rgba(247, 230, 200, 0.78);
+  text-decoration: none;
+}
+
+.ahilya-pdp-review-link:hover {
+  color: #D4A02A;
+}
+
+.ahilya-pdp-ref-price {
+  font-size: clamp(26px, 2.2vw, 32px);
+  font-weight: 700;
+  color: #F7E6C8;
+  line-height: 1.1;
+}
+
+.ahilya-pdp-ref-mrp {
+  font-size: 18px;
+  color: rgba(247, 230, 200, 0.5);
+}
+
+.ahilya-pdp-ref-off {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: #D4A02A;
+  color: #0D0A07;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.ahilya-pdp-ref-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(247, 230, 200, 0.82);
+  max-width: 48ch;
+}
+
+.ahilya-pdp-rule {
+  border-color: rgba(212, 160, 42, 0.35);
+  opacity: 1;
+}
+
+.ahilya-pdp-ref-label {
+  font-size: 13px;
+  color: rgba(247, 230, 200, 0.74);
+}
+
+.ahilya-pdp-ref-label strong {
+  color: #F7E6C8;
+}
+
+.ahilya-pdp-size-note {
+  font-size: 12px;
+  color: rgba(247, 230, 200, 0.65);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ahilya-pdp-opt-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1.25px solid rgba(212, 160, 42, 0.45);
+  background-color: #160F0A;
+  color: #F7E6C8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ahilya-pdp-opt-btn:hover {
+  border-color: #D4A02A;
+  background-color: rgba(212, 160, 42, 0.14);
+}
+
+.ahilya-pdp-opt-btn.is-active {
+  background: linear-gradient(135deg, #E5BC5B 0%, #C8871E 100%);
+  border-color: #E5BC5B;
+  color: #0D0A07;
+}
+
+.ahilya-pdp-ref-trust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 160, 42, 0.28);
+}
+
+.ahilya-pdp-ref-trust > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.ahilya-pdp-ref-trust .material-symbols-outlined {
+  font-size: 20px;
+  color: #D4A02A;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ahilya-pdp-ref-trust strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #F7E6C8;
+  line-height: 1.2;
+}
+
+.ahilya-pdp-ref-trust small {
+  display: block;
+  font-size: 11px;
+  color: rgba(247, 230, 200, 0.68);
+  line-height: 1.25;
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-pdp-stage {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+  }
+
+  .ahilya-pdp-gallery-col {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+
+  .ahilya-pdp-main-stage {
+    height: 440px;
+    cursor: default;
+  }
+
+  .ahilya-pdp-vthumbs {
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+  }
+
+  .ahilya-pdp-vthumb {
+    width: calc(25% - 8px);
+    height: 82px;
+  }
+
+  .ahilya-pdp-vthumb-next {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-pdp-main-stage {
+    height: 360px;
+  }
+
+  .ahilya-pdp-ref-trust {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   /about Our Heritage Story — 5-Panel Circular Gold Mandala Collage
+   ========================================================================== */
+
+.ahilya-story-circle-collage {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  filter: drop-shadow(0 14px 32px rgba(74, 14, 18, 0.14));
+}
+
+.ahilya-story-collage-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ahilya-collage-orbit {
+  transform-origin: 260px 260px;
+  animation: ahilyaCollageSpin 32s linear infinite;
+}
+
+.ahilya-story-circle-collage:hover .ahilya-collage-orbit {
+  animation-play-state: paused;
+}
+
+@keyframes ahilyaCollageSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ahilya-collage-panel image {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-collage-panel:hover image {
+  transform: scale(1.065);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-collage-orbit {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   /about Compact 25vh Editorial Saree Poster Hero (Exact Reference Layout)
+   ========================================================================== */
+
+.ahilya-about-poster-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 34vh, 345px);
+  padding-top: 66px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr 0.88fr;
+  align-items: center;
+  background: linear-gradient(90deg, #E2CBA8 0%, #ECDAC0 48%, #E5CEAD 100%);
+  border-bottom: 1.5px solid rgba(184, 130, 32, 0.35);
+}
+
+/* Left Feathered Saree Portrait Blending into Beige Canvas */
+.ahilya-about-poster-left {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ahilya-about-poster-left-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+/* Center Minimalist Typography */
+.ahilya-about-poster-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 0 18px;
+}
+
+.ahilya-about-poster-title {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 2.7vw, 38px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #241914;
+  margin: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.ahilya-about-poster-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(13.5px, 1.2vw, 16px);
+  line-height: 1.38;
+  color: #3D2B22;
+}
+
+.ahilya-about-poster-btn {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 26px;
+  border: 1px solid #2C1E17;
+  background-color: transparent;
+  color: #241914;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.ahilya-about-poster-btn:hover {
+  background-color: #241914;
+  color: #FFF9EE;
+}
+
+/* Right Inset Framed Saree Portrait Card */
+.ahilya-about-poster-right {
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 14px clamp(18px, 4vw, 56px) 18px 10px;
+}
+
+.ahilya-about-poster-card {
+  height: 100%;
+  max-height: 240px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #F5ECD7;
+  box-shadow: 0 10px 24px rgba(51, 33, 26, 0.16);
+}
+
+.ahilya-about-poster-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-about-poster-card:hover .ahilya-about-poster-card-img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 767.98px) {
+  .ahilya-about-poster-hero {
+    grid-template-columns: 0.95fr 1.15fr;
+    height: 245px;
+    padding-top: 60px;
+  }
+}
+
+/* ==========================================================================
+   8K Dark Carved Teakwood Palace Hero with 2s Auto-Cycling PNG Models
+   ========================================================================== */
+
+.ahilya-arch-split-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(634px, 86vh, 800px);
+  padding-top: 68px;
+  padding-bottom: 135px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  background-color: transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+}
+
+/* Bottom dissolve handled via transparent mask-image above so Hero melts seamlessly into body gradient */
+.ahilya-arch-split-hero::after {
+  content: none;
+}
+
+.ahilya-palace-wall-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.03) saturate(1.04);
+  display: block;
+  z-index: 0;
+}
+
+.ahilya-palace-slide {
+  opacity: 0;
+  transition: opacity 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+  pointer-events: none;
+}
+
+.ahilya-palace-slide.is-active {
+  opacity: 1;
+}
+
+.ahilya-palace-wall-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(13, 10, 7, 0.31) 0%, rgba(13, 10, 7, 0.05) 20%, transparent 45%, rgba(13, 10, 7, 0.22) 100%),
+    linear-gradient(90deg, rgba(13, 10, 7, 0.37) 0%, rgba(26, 18, 11, 0.22) 40%, transparent 62%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ahilya-split-hero-grid {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.ahilya-split-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 16px 0 24px 0;
+  max-width: 460px;
+}
+
+.ahilya-split-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+  margin-bottom: 8px;
+}
+
+.ahilya-split-title {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.3vw, 58px);
+  font-weight: 600;
+  line-height: 1.04;
+  color: var(--ivory);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
+  margin: 0 0 12px 0;
+}
+
+.ahilya-split-title-gold {
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.ahilya-split-lotus-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 200px;
+  margin-bottom: 12px;
+}
+
+.ahilya-split-lotus-rule > span {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.ahilya-split-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(14.5px, 1.25vw, 17px);
+  line-height: 1.48;
+  color: rgba(245, 235, 215, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  margin: 0 0 20px 0;
+  max-width: 370px;
+}
+
+.ahilya-split-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background-color: #F8E8C8;
+  color: var(--text-dark);
+  border: 1px solid var(--gold);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.ahilya-split-cta:hover {
+  background-color: var(--gold-light);
+  color: var(--text-dark);
+  transform: translateY(-2px);
+}
+
+/* Right Column: Transparent PNG Models Standing Inside the Carved Gold Arch Niche */
+.ahilya-split-hero-arch-col {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-left: 14%;
+}
+
+.ahilya-palace-model-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 92%;
+}
+
+.ahilya-split-png-slide {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) scale(0.98);
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.68));
+  transition: opacity 550ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ahilya-split-png-slide.is-active {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+@media (max-width: 767.98px) {
+  .ahilya-arch-split-hero {
+    height: auto;
+    min-height: 360px;
+    padding-top: 80px;
+    padding-bottom: 24px;
+  }
+
+  .ahilya-palace-wall-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 10, 7, 0.39) 0%,
+      rgba(13, 10, 7, 0.31) 52%,
+      rgba(13, 10, 7, 0.42) 100%
+    );
+  }
+
+  .ahilya-hero-editorial-stage {
+    width: 100%;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.9) 45%, rgba(0, 0, 0, 0.45) 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.9) 45%, rgba(0, 0, 0, 0.45) 100%);
+  }
+
+  .ahilya-split-hero-copy {
+    align-items: center;
+    text-align: center;
+    padding: 18px 0 12px 0;
+    margin: 0 auto;
+    position: relative;
+    z-index: 3;
+  }
+}
+
+/* OUR COLLECTIONS — 5-Column Scalloped Mughal Arch Cards Straddling Hero Border */
+.ahilya-oc-band {
+  position: relative;
+  z-index: 4;
+  padding: 0 0 28px 0;
+  background: transparent;
+  border-bottom: 1px solid rgba(200, 135, 30, 0.32);
+}
+
+.ahilya-oc-band::before {
+  content: '';
+  position: absolute;
+  top: 170px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ahilya-oc-grid {
+  position: relative;
+  z-index: 5;
+  margin-top: -170px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ahilya-oc-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 680px;
+  margin: 0 auto 8px auto;
+}
+
+.ahilya-oc-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #1F140C 75%);
+}
+
+.ahilya-oc-heading-row .ahilya-oc-rule:last-child {
+  background: linear-gradient(90deg, #1F140C 25%, transparent);
+}
+
+.ahilya-oc-heading {
+  font-family: var(--font-traditional);
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #1F1510;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .ahilya-oc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .ahilya-oc-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ahilya-oc-band {
+    padding-top: 6px;
+  }
+
+  .ahilya-oc-band::before {
+    top: 12px;
+  }
+
+  .ahilya-oc-grid {
+    margin-top: -12px;
+    gap: 14px;
+  }
+
+  .ahilya-oc-grid > .ahilya-oc-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 7px);
+    margin: 0 auto;
+  }
+}
+
+.ahilya-oc-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: transparent;
+  filter: drop-shadow(0 10px 22px rgba(13, 10, 7, 0.22));
+  opacity: 0;
+  animation: ahilyaArchRise 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 280ms ease;
+}
+
+.ahilya-oc-card:hover {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 16px 30px rgba(13, 10, 7, 0.32));
+}
+
+.ahilya-oc-arch-wrap {
+  width: 100%;
+  aspect-ratio: 220 / 185;
+  overflow: hidden;
+}
+
+.ahilya-oc-arch-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ahilya-oc-arch-img {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-oc-card:hover .ahilya-oc-arch-img {
+  transform: scale(1.06);
+}
+
+.ahilya-oc-card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -1px;
+  padding: 4px 10px 10px 10px;
+  background: linear-gradient(180deg, #160F0A 0%, #0D0A07 100%);
+  border: 1px solid rgba(212, 160, 42, 0.52);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  transition: border-color 220ms ease;
+}
+
+.ahilya-oc-card:hover .ahilya-oc-card-body {
+  border-color: var(--gold-light);
+}
+
+.ahilya-oc-divider {
+  width: 68%;
+  height: 1px;
+  border: 0;
+  margin: 0 0 6px 0;
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, rgba(200, 135, 30, 0.72), transparent);
+}
+
+.ahilya-oc-title {
+  font-family: var(--font-traditional);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #F7E6C8;
+  margin: 0 0 4px 0;
+}
+
+.ahilya-oc-sub {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.55px;
+  line-height: 1.35;
+  color: rgba(247, 230, 200, 0.72);
+  text-transform: uppercase;
+  min-height: 16px;
+  margin-bottom: 4px;
+}
+
+.ahilya-oc-arrow {
+  margin-top: 2px;
+  font-size: 15px;
+  color: #D4A02A;
+  transition: transform 200ms ease, color 200ms ease;
+}
+
+/* ==========================================================================
+   /about Stylish Royal Atelier Sections (Timeline, Arch Weavers, Ethos, Quote)
+   ========================================================================== */
+
+.ahilya-about-sec {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+/* Full-Bleed Unique Heritage Background Image Bands on /about */
+.ahilya-about-bg-band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(200, 135, 30, 0.28);
+}
+
+.ahilya-about-bg-story {
+  margin-top: -96px;
+  padding-top: 114px !important;
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-about-bg-story {
+    margin-top: -80px;
+    padding-top: 96px !important;
+  }
+}
+
+.ahilya-about-band-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ahilya-about-band-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ahilya-about-scrim-light {
+  background: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(251, 243, 228, 0.72) 0%, rgba(247, 230, 200, 0.35) 100%);
+}
+
+.ahilya-about-scrim-warm {
+  background: linear-gradient(180deg, rgba(247, 230, 200, 0.48) 0%, rgba(250, 235, 208, 0.38) 100%);
+}
+
+.ahilya-about-scrim-sandstone {
+  background: linear-gradient(180deg, rgba(251, 243, 228, 0.56) 0%, rgba(242, 226, 201, 0.42) 100%);
+}
+
+/* 4-Step Connected Royal Atelier Timeline */
+.ahilya-about-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .ahilya-about-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .ahilya-about-timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .ahilya-about-timeline::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    border-top: 1.5px dashed rgba(200, 135, 30, 0.55);
+    z-index: 0;
+  }
+}
+
+.ahilya-about-step-card {
+  position: relative;
+  z-index: 1;
+  padding: 24px 20px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FFF8EC 0%, #FAEBD0 100%);
+  border: 1px solid rgba(200, 135, 30, 0.55);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 253, 248, 0.6),
+    0 10px 24px rgba(31, 20, 12, 0.08);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.ahilya-about-step-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 253, 248, 0.8),
+    0 16px 32px rgba(31, 20, 12, 0.14);
+}
+
+.ahilya-about-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.ahilya-about-step-num {
+  font-family: var(--font-traditional);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.ahilya-about-step-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brown-dark) 0%, var(--black) 100%);
+  border: 1.5px solid var(--gold-light);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ahilya-about-step-icon .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.ahilya-about-step-title {
+  font-family: var(--font-traditional);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 8px 0;
+  letter-spacing: 0.04em;
+}
+
+.ahilya-about-step-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--deep-brown-muted);
+}
+
+/* Scalloped Mughal Arch Weaver Cards */
+.ahilya-weaver-arch-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  filter: drop-shadow(0 12px 26px rgba(13, 10, 7, 0.14));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-weaver-arch-card:hover {
+  transform: translateY(-6px);
+}
+
+.ahilya-weaver-arch-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 260 / 290;
+  overflow: hidden;
+}
+
+.ahilya-weaver-arch-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.ahilya-weaver-arch-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  clip-path: url(#weaver-video-clip-0);
+}
+
+@keyframes ahilyaWeaverKenBurns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate(-2px, -3px);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes ahilyaWeaverReelProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.ahilya-weaver-arch-img {
+  transform-box: fill-box;
+  transform-origin: center 32%;
+  animation: ahilyaWeaverKenBurns 10s ease-in-out infinite;
+  animation-delay: var(--reel-delay, 0s);
+}
+
+.ahilya-weaver-reel-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px 3px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 160, 42, 0.7);
+  background: rgba(13, 10, 7, 0.8);
+  backdrop-filter: blur(4px);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ahilya-weaver-reel-btn .material-symbols-outlined {
+  font-size: 14px;
+  color: var(--gold-light);
+}
+
+.ahilya-weaver-reel-btn:hover {
+  background: rgba(26, 18, 11, 0.96);
+  border-color: var(--gold-light);
+}
+
+.ahilya-weaver-reel-track {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 3px;
+  background: rgba(212, 160, 42, 0.22);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.ahilya-weaver-reel-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), #FFF3C4);
+  transform-origin: left center;
+  animation: ahilyaWeaverReelProgress 10s linear infinite;
+}
+
+.ahilya-weaver-arch-card.is-reel-paused .ahilya-weaver-arch-img,
+.ahilya-weaver-arch-card.is-reel-paused .ahilya-weaver-reel-fill {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-weaver-arch-img,
+  .ahilya-weaver-reel-fill {
+    animation: none;
+  }
+}
+
+.ahilya-weaver-arch-body {
+  flex: 1 1 auto;
+  margin-top: -1px;
+  padding: 18px 20px 22px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--brown-dark) 0%, var(--black) 100%);
+  border: 1.5px solid var(--gold);
+  border-top: 2px solid var(--gold-light);
+  border-radius: 0 0 12px 12px;
+}
+
+.ahilya-weaver-loc {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.ahilya-weaver-name {
+  font-family: var(--font-traditional);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ivory);
+  margin: 0 0 8px 0;
+}
+
+.ahilya-weaver-bio {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(245, 235, 215, 0.82);
+}
+
+/* Royal Obsidian & Gold Values Band */
+.ahilya-about-ethos-band {
+  position: relative;
+  padding: 64px 0;
+  background: linear-gradient(135deg, #0D0A07 0%, #1A120B 52%, #24180F 100%);
+  border-top: 1.5px solid rgba(212, 160, 42, 0.55);
+  border-bottom: 1.5px solid rgba(212, 160, 42, 0.55);
+  overflow: hidden;
+}
+
+.ahilya-ethos-pillar {
+  height: 100%;
+  padding: 28px 24px;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(255, 248, 236, 0.04);
+  border: 1px solid rgba(212, 160, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+
+.ahilya-ethos-pillar:hover {
+  border-color: var(--gold-light);
+  background: rgba(212, 160, 42, 0.08);
+  transform: translateY(-4px);
+}
+
+.ahilya-ethos-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  background: rgba(212, 160, 42, 0.14);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.ahilya-ethos-icon .material-symbols-outlined {
+  font-size: 26px;
+}
+
+.ahilya-ethos-title {
+  font-family: var(--font-traditional);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ivory);
+  margin: 0;
+}
+
+.ahilya-ethos-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(245, 235, 215, 0.8);
+  max-width: 290px;
+}
+
+/* Framed Royal Quote Card */
+.ahilya-about-quote-card {
+  position: relative;
+  padding: 40px 28px 34px 28px;
+  text-align: center;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFF8EC 0%, #FAEBD0 100%);
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 4px #FFFDF8,
+    inset 0 0 0 5px rgba(200, 135, 30, 0.42),
+    0 14px 32px rgba(31, 20, 12, 0.08);
+}
+
+.ahilya-about-quote-mark {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 64px;
+  line-height: 0.6;
+  color: rgba(200, 135, 30, 0.35);
+  margin-bottom: 8px;
+}
+
+.ahilya-about-quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--text-dark);
+}
+
+.ahilya-about-quote-author {
+  font-family: var(--font-traditional);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.ahilya-about-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(200, 135, 30, 0.6);
+  background-color: #FFFDF8;
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ahilya-about-nav-btn:hover {
+  background-color: var(--brown-dark);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+}
+
+.ahilya-oc-card:hover .ahilya-oc-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 767.98px) {
+  .ahilya-atelier-hero {
+    height: auto;
+    min-height: 360px;
+  }
+
+  .ahilya-atelier-hero-scrim {
+    background: rgba(14, 9, 7, 0.72);
+  }
+
+  .ahilya-atelier-hero-copy {
+    padding: 36px 0;
+    margin: 0 auto;
+  }
+}
+
+.ahilya-pdp-breadcrumb {
+  font-size: 13px;
+  color: #7A5F52;
+}
+
+.ahilya-pdp-breadcrumb a {
+  color: #7A5F52;
+  transition: color 180ms ease;
+}
+
+.ahilya-pdp-breadcrumb a:hover {
+  color: #560B11;
+}
+
+.ahilya-pdp-crumb-current {
+  color: #3C060A;
+  font-weight: 600;
+}
+
+/* Left Gallery Frame with Double Antique Gold Border */
+.ahilya-pdp-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #F5ECD7;
+  border: 1.5px solid #C8993A;
+  box-shadow:
+    0 0 0 3px #FFFDF8,
+    0 0 0 4.5px rgba(200, 153, 58, 0.45),
+    0 14px 32px rgba(74, 14, 18, 0.14);
+}
+
+.ahilya-pdp-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  cursor: zoom-in;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-pdp-main-img.is-zoomed {
+  transform: scale(1.65);
+  cursor: zoom-out;
+}
+
+.ahilya-pdp-off-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5A0C12 0%, #3C060A 100%);
+  border: 1px solid #F5CE5E;
+  color: #F8E29D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.ahilya-pdp-zoom-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 153, 58, 0.65);
+  background-color: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(6px);
+  color: #3C060A;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ahilya-pdp-zoom-btn .material-symbols-outlined {
+  font-size: 17px;
+  color: #B88424;
+}
+
+.ahilya-pdp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ahilya-pdp-thumb {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(200, 153, 58, 0.35);
+  background: #F5ECD7;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.ahilya-pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ahilya-pdp-thumb:hover {
+  transform: translateY(-2px);
+}
+
+.ahilya-pdp-thumb.is-active {
+  border-color: #560B11;
+  box-shadow: 0 0 0 2px #F5CE5E;
+}
+
+/* Right Sorted Summary Card */
+.ahilya-pdp-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 30px;
+  border-radius: 14px;
+  background-color: #FFF9EE;
+  border: 1px solid rgba(200, 153, 58, 0.45);
+  box-shadow: 0 10px 28px rgba(74, 14, 18, 0.08);
+}
+
+.ahilya-pdp-origin-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #B88220;
+}
+
+.ahilya-pdp-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3C060A;
+}
+
+.ahilya-pdp-rating .material-symbols-outlined {
+  font-size: 17px;
+  color: #D49B2A;
+}
+
+.ahilya-pdp-title {
+  font-family: var(--font-traditional);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #3C060A;
+  margin: 0;
+}
+
+.ahilya-pdp-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed rgba(200, 153, 58, 0.45);
+}
+
+.ahilya-pdp-price {
+  font-size: 30px;
+  font-weight: 700;
+  color: #560B11;
+  line-height: 1.1;
+}
+
+.ahilya-pdp-mrp {
+  font-size: 17px;
+  color: #8C756A;
+}
+
+.ahilya-pdp-tax-note {
+  font-size: 12.5px;
+  color: #7A5F52;
+}
+
+.ahilya-pdp-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4A3228;
+}
+
+.ahilya-pdp-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #7A5F52;
+}
+
+.ahilya-pdp-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #FFFDF8;
+  box-shadow: 0 0 0 1px rgba(51, 33, 26, 0.25);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.ahilya-pdp-swatch.is-active {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #560B11, 0 0 0 4px #F5CE5E;
+}
+
+/* Sorted 2x2 Quick Spec Grid */
+.ahilya-pdp-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ahilya-pdp-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 153, 58, 0.28);
+}
+
+.ahilya-pdp-spec-key {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #D4A02A;
+}
+
+.ahilya-pdp-spec-val {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #F7E6C8;
+}
+
+/* Primary Buttons */
+.ahilya-pdp-cart-btn {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  border: 1.5px solid #D4A02A;
+  background: linear-gradient(135deg, #160F0A 0%, #0D0A07 100%);
+  color: #F7E6C8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.ahilya-pdp-cart-btn .material-symbols-outlined {
+  font-size: 19px;
+  color: #D4A02A;
+}
+
+.ahilya-pdp-cart-btn:hover,
+.ahilya-pdp-cart-btn.is-added {
+  transform: translateY(-1px);
+  background: rgba(212, 160, 42, 0.16);
+  box-shadow: 0 8px 20px rgba(212, 160, 42, 0.18);
+}
+
+.ahilya-pdp-buy-btn {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  border: 1.5px solid #C8871E;
+  background: linear-gradient(135deg, #E5BC5B 0%, #C8871E 100%);
+  color: #1F140C;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 200ms ease, filter 180ms ease;
+}
+
+.ahilya-pdp-buy-btn .material-symbols-outlined {
+  font-size: 19px;
+  color: #1F140C;
+}
+
+.ahilya-pdp-buy-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 8px 20px rgba(200, 135, 30, 0.3);
+}
+
+.ahilya-pdp-wish-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1.5px solid rgba(212, 160, 42, 0.65);
+  background-color: #160F0A;
+  color: #D4A02A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ahilya-pdp-wish-btn:hover,
+.ahilya-pdp-wish-btn.is-active {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+/* Compact Inline Pincode Check */
+.ahilya-pdp-pincode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 8px;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 153, 58, 0.42);
+}
+
+.ahilya-pdp-pin-icon {
+  font-size: 19px;
+  color: #B88220;
+  flex-shrink: 0;
+}
+
+.ahilya-pdp-pin-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  color: #33211A;
+  outline: none;
+}
+
+.ahilya-pdp-pin-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 0;
+  background-color: #560B11;
+  color: #F8E29D;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ahilya-pdp-pin-msg {
+  font-size: 12.5px;
+  margin-top: -10px;
+}
+
+/* Minimal 3-Point Trust Strip */
+.ahilya-pdp-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(200, 153, 58, 0.45);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4A3228;
+}
+
+.ahilya-pdp-trust-row > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ahilya-pdp-trust-row .material-symbols-outlined {
+  font-size: 18px;
+  color: #B88220;
+}
+
+/* Concise 3-Tab Card */
+.ahilya-pdp-tabs-card {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #160F0A 0%, #0D0A07 100%);
+  border: 1px solid rgba(212, 160, 42, 0.42);
+  color: #F7E6C8;
+  overflow: hidden;
+}
+
+.ahilya-pdp-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(212, 160, 42, 0.32);
+  background-color: #0D0A07;
+}
+
+.ahilya-pdp-tab {
+  padding: 13px 22px;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  font-family: var(--font-traditional);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 230, 200, 0.68);
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.ahilya-pdp-tab:hover {
+  color: #F7E6C8;
+}
+
+.ahilya-pdp-tab.is-active {
+  color: #D4A02A;
+  border-bottom-color: #D4A02A;
+  background-color: #160F0A;
+}
+
+.ahilya-pdp-tab-body {
+  padding: 24px 26px;
+}
+
+.ahilya-pdp-subhead {
+  font-family: var(--font-traditional);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #D4A02A;
+  margin-bottom: 8px;
+}
+
+.ahilya-pdp-clean-list {
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(247, 230, 200, 0.82);
+}
+
+.ahilya-pdp-review-card {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background-color: #0D0A07;
+  border: 1px solid rgba(212, 160, 42, 0.34);
+  color: #F7E6C8;
+  font-size: 14px;
+}
+
+.ahilya-pdp-review-card .text-muted,
+.ahilya-pdp-review-card .text-muted-heritage {
+  color: rgba(247, 230, 200, 0.74) !important;
+}
+
+.ahilya-pdp-page .typo-h2 {
+  color: #F7E6C8;
+}
+
+.ahilya-pdp-page .btn-ahilya-outline-gold {
+  background-color: rgba(212, 160, 42, 0.08);
+  border-color: rgba(212, 160, 42, 0.65);
+  color: #F7E6C8;
+}
+
+.ahilya-pdp-page .btn-ahilya-outline-gold:hover {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-pdp-info-card {
+    padding: 20px 18px;
+  }
+
+  .ahilya-pdp-tab {
+    padding: 11px 14px;
+    font-size: 11.5px;
+  }
+
+  .ahilya-pdp-tab-body {
+    padding: 18px;
+  }
+}
+
+/* ==========================================================================
+   /contact Royal Concierge & Boutique Page
+   ========================================================================== */
+
+.ahilya-contact-page {
+  background: linear-gradient(180deg, #FAEBD0 0%, #FFF8EC 35%, #F7E6C8 100%);
+  padding-bottom: 72px;
+}
+
+.ahilya-contact-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 132px 0 54px;
+  background-color: var(--black);
+  border-bottom: 1.5px solid rgba(212, 160, 42, 0.55);
+}
+
+.ahilya-contact-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: contrast(1.06) saturate(1.05);
+}
+
+.ahilya-contact-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(200, 135, 30, 0.14) 0%, transparent 65%),
+    linear-gradient(
+      180deg,
+      rgba(13, 10, 7, 0.72) 0%,
+      rgba(26, 18, 11, 0.58) 52%,
+      rgba(13, 10, 7, 0.86) 100%
+    );
+}
+
+.ahilya-contact-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ahilya-contact-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ahilya-contact-eyebrow--hero {
+  color: var(--gold-light);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.ahilya-contact-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text-dark);
+}
+
+.ahilya-contact-title--hero {
+  color: var(--ivory);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-contact-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.ahilya-contact-title--hero em {
+  color: var(--gold-light);
+}
+
+.ahilya-contact-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ahilya-contact-ornament-line {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.ahilya-contact-ornament-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(200, 135, 30, 0.25);
+}
+
+.ahilya-contact-subtitle {
+  max-width: 620px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: #543D2E;
+}
+
+.ahilya-contact-subtitle--hero {
+  color: rgba(245, 235, 215, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-contact-cards-wrap {
+  margin-top: 32px;
+  margin-bottom: 36px;
+}
+
+.ahilya-contact-info-card {
+  padding: 24px 22px;
+  border-radius: 12px;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 135, 30, 0.35);
+  box-shadow: 0 8px 24px rgba(31, 20, 12, 0.06);
+  text-align: center;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.ahilya-contact-info-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(31, 20, 12, 0.1);
+}
+
+.ahilya-contact-icon-ring {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1A120B 0%, #2D1E13 100%);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 160, 42, 0.5);
+}
+
+.ahilya-contact-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.ahilya-contact-card-text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4A3228;
+}
+
+.ahilya-contact-inline-link {
+  color: var(--text-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(200, 135, 30, 0.45);
+  text-underline-offset: 3px;
+}
+
+.ahilya-contact-inline-link:hover {
+  color: var(--gold);
+}
+
+.ahilya-contact-card-meta {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gold-text);
+}
+
+.ahilya-contact-main-section {
+  margin-bottom: 52px;
+}
+
+.ahilya-contact-form-card {
+  padding: 28px 30px;
+  border-radius: 14px;
+  background-color: #FFFDF8;
+  border: 1.5px solid rgba(200, 135, 30, 0.45);
+  box-shadow: 0 12px 32px rgba(31, 20, 12, 0.07);
+}
+
+.ahilya-contact-section-kicker {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ahilya-contact-section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-contact-field-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.ahilya-contact-topic-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 135, 30, 0.42);
+  background-color: #FFF8EC;
+  color: #4A3228;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.ahilya-contact-topic-pill:hover {
+  border-color: var(--gold);
+  background-color: #FAEBD0;
+}
+
+.ahilya-contact-topic-pill.is-active {
+  background-color: var(--brown-dark);
+  border-color: var(--gold);
+  color: var(--ivory);
+}
+
+.ahilya-contact-textarea {
+  height: auto !important;
+  min-height: 112px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  resize: vertical;
+}
+
+.ahilya-contact-privacy-note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #6B5040;
+}
+
+.ahilya-contact-success-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(37, 96, 59, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(37, 96, 59, 0.35);
+}
+
+.ahilya-contact-atelier-card {
+  padding: 30px 28px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #1A120B 0%, #0D0A07 100%);
+  color: var(--ivory);
+  border: 1.5px solid rgba(212, 160, 42, 0.5);
+  box-shadow: 0 14px 36px rgba(13, 10, 7, 0.24);
+}
+
+.ahilya-contact-atelier-kicker {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.ahilya-contact-atelier-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.ahilya-contact-atelier-copy {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(245, 235, 215, 0.8);
+}
+
+.ahilya-contact-atelier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ahilya-contact-atelier-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(212, 160, 42, 0.18);
+}
+
+.ahilya-contact-atelier-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ahilya-contact-atelier-row .material-symbols-outlined {
+  font-size: 20px;
+  color: var(--gold-light);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.ahilya-contact-atelier-row strong {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 3px;
+}
+
+.ahilya-contact-atelier-row p {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(245, 235, 215, 0.78);
+}
+
+.ahilya-contact-atelier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid rgba(212, 160, 42, 0.24);
+}
+
+.ahilya-contact-gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.ahilya-contact-gold-btn:hover {
+  background-color: var(--gold-light);
+  color: var(--black);
+  transform: translateY(-1px);
+}
+
+.ahilya-contact-outline-ivory-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 160, 42, 0.55);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.ahilya-contact-outline-ivory-btn:hover {
+  border-color: var(--gold-light);
+  background-color: rgba(212, 160, 42, 0.14);
+  color: var(--ivory);
+}
+
+.ahilya-contact-faq-list {
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ahilya-contact-faq-item {
+  border-radius: 10px;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 135, 30, 0.35);
+  overflow: hidden;
+  transition: border-color 180ms ease;
+}
+
+.ahilya-contact-faq-item.is-open {
+  border-color: var(--gold);
+}
+
+.ahilya-contact-faq-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.ahilya-contact-faq-icon {
+  font-size: 20px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.ahilya-contact-faq-ans {
+  padding: 0 18px 16px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #543D2E;
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-contact-form-card,
+  .ahilya-contact-atelier-card {
+    padding: 22px 18px;
+  }
+}
+
+/* ==========================================================================
+   /wishlist Curated Wishlist Page
+   ========================================================================== */
+
+.ahilya-wish-page {
+  background: linear-gradient(180deg, #FAEBD0 0%, #FFF8EC 35%, #F7E6C8 100%);
+  padding-bottom: 72px;
+}
+
+.ahilya-wish-header.ahilya-wish-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 30vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 112px 0 32px;
+  background-color: var(--black);
+  border-bottom: 1.5px solid rgba(212, 160, 42, 0.55);
+}
+
+.ahilya-wish-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.ahilya-wish-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(13, 10, 7, 0.86) 0%, rgba(26, 18, 11, 0.58) 55%, rgba(13, 10, 7, 0.7) 100%),
+    linear-gradient(180deg, rgba(13, 10, 7, 0.9) 0%, rgba(13, 10, 7, 0.72) 32%, rgba(13, 10, 7, 0.35) 62%, rgba(13, 10, 7, 0.86) 100%);
+}
+
+.ahilya-wish-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ahilya-wish-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #6B5040;
+}
+
+.ahilya-wish-breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.ahilya-wish-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ahilya-wish-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-dark);
+}
+
+.ahilya-wish-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.ahilya-wish-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 160, 42, 0.45);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ahilya-wish-total-text {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: #543D2E;
+}
+
+.ahilya-wish-total-text strong {
+  color: var(--text-dark);
+}
+
+/* High-contrast Ivory & Gold Hero Overrides */
+.ahilya-wish-hero .ahilya-wish-breadcrumb--hero {
+  color: rgba(245, 235, 215, 0.85);
+}
+
+.ahilya-wish-hero .ahilya-wish-breadcrumb--hero a:hover {
+  color: var(--gold-light);
+}
+
+.ahilya-wish-hero .ahilya-wish-eyebrow--hero {
+  color: var(--gold-light);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-wish-hero .ahilya-wish-title--hero {
+  color: var(--ivory);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
+}
+
+.ahilya-wish-hero .ahilya-wish-title--hero em {
+  color: var(--gold-light);
+}
+
+.ahilya-wish-hero .ahilya-wish-total-text--hero {
+  color: rgba(245, 235, 215, 0.9);
+}
+
+.ahilya-wish-hero .ahilya-wish-total-text--hero strong {
+  color: var(--ivory);
+}
+
+.ahilya-wish-main {
+  padding-top: 32px;
+}
+
+.ahilya-wish-empty-card {
+  max-width: 580px;
+  padding: 36px 28px;
+  border-radius: 14px;
+  background-color: #FFFDF8;
+  border: 1.5px solid rgba(200, 135, 30, 0.45);
+  box-shadow: 0 12px 32px rgba(31, 20, 12, 0.07);
+}
+
+.ahilya-wish-empty-img {
+  width: 240px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 135, 30, 0.4);
+}
+
+.ahilya-wish-empty-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-wish-empty-copy {
+  max-width: 420px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #543D2E;
+}
+
+.ahilya-wish-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 135, 30, 0.35);
+  box-shadow: 0 8px 22px rgba(31, 20, 12, 0.06);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.ahilya-wish-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(31, 20, 12, 0.12);
+}
+
+.ahilya-wish-img-wrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: #1A120B;
+}
+
+.ahilya-wish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 420ms ease;
+}
+
+.ahilya-wish-card:hover .ahilya-wish-img {
+  transform: scale(1.04);
+}
+
+.ahilya-wish-weave-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 10, 7, 0.82);
+  border: 1px solid rgba(212, 160, 42, 0.55);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ahilya-wish-remove-btn,
+.ahilya-wish-save-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 135, 30, 0.5);
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.ahilya-wish-remove-btn .material-symbols-outlined,
+.ahilya-wish-save-btn .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.ahilya-wish-remove-btn:hover {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+.ahilya-wish-save-btn:hover {
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  transform: scale(1.06);
+}
+
+.ahilya-wish-card-body {
+  padding: 14px 16px 16px;
+}
+
+.ahilya-wish-stock {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.ahilya-wish-stock.is-low {
+  color: var(--gold);
+}
+
+.ahilya-wish-fabric {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #6B5040;
+}
+
+.ahilya-wish-name-link {
+  text-decoration: none;
+}
+
+.ahilya-wish-card-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-dark);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ahilya-wish-name-link:hover .ahilya-wish-card-name {
+  color: var(--gold);
+}
+
+.ahilya-wish-price {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.ahilya-wish-mrp {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #7D6455;
+  text-decoration: line-through;
+}
+
+.ahilya-wish-off {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-red);
+}
+
+/* Compact 30% smaller grid & card sizing scoped to /wishlist */
+.ahilya-wish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .ahilya-wish-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ahilya-wish-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.ahilya-wish-page .ahilya-wish-img-wrap {
+  aspect-ratio: 4 / 4.4;
+}
+
+.ahilya-wish-page .ahilya-wish-card-body {
+  padding: 10px 12px 12px;
+}
+
+.ahilya-wish-page .ahilya-wish-card-name {
+  font-size: 0.98rem;
+}
+
+.ahilya-wish-page .ahilya-wish-price {
+  font-size: 13.5px;
+}
+
+.ahilya-wish-page .ahilya-wish-mrp {
+  font-size: 11px;
+}
+
+.ahilya-wish-page .ahilya-wish-off {
+  font-size: 10.5px;
+}
+
+.ahilya-wish-page .ahilya-wish-fabric,
+.ahilya-wish-page .ahilya-wish-stock {
+  font-size: 10px;
+}
+
+.ahilya-wish-page .ahilya-wish-view-btn {
+  width: 32px;
+  height: 32px;
+}
+
+.ahilya-wish-page .btn-ahilya-sm {
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+.ahilya-wish-view-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  border: 1px solid rgba(200, 135, 30, 0.5);
+  background-color: #FFF8EC;
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ahilya-wish-view-btn:hover {
+  background-color: var(--cream);
+  border-color: var(--gold);
+  color: var(--text-dark);
+}
+
+.ahilya-wish-rec-section {
+  margin-top: 52px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(200, 135, 30, 0.3);
+}
+
+.ahilya-wish-rec-heading {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-wish-view-all {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-wish-view-all:hover {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   /cart Royal Shopping Bag Page
+   ========================================================================== */
+
+.ahilya-cart-page {
+  background: linear-gradient(180deg, #FAEBD0 0%, #FFF8EC 35%, #F7E6C8 100%);
+  padding-bottom: 72px;
+}
+
+.ahilya-cart-header.ahilya-cart-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 30vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 112px 0 32px;
+  background-color: var(--black);
+  border-bottom: 1.5px solid rgba(212, 160, 42, 0.55);
+}
+
+.ahilya-cart-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.ahilya-cart-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(13, 10, 7, 0.86) 0%, rgba(26, 18, 11, 0.58) 55%, rgba(13, 10, 7, 0.72) 100%),
+    linear-gradient(180deg, rgba(13, 10, 7, 0.9) 0%, rgba(13, 10, 7, 0.72) 32%, rgba(13, 10, 7, 0.35) 62%, rgba(13, 10, 7, 0.86) 100%);
+}
+
+.ahilya-cart-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ahilya-cart-hero .ahilya-cart-breadcrumb {
+  color: rgba(245, 235, 215, 0.85);
+}
+
+.ahilya-cart-hero .ahilya-cart-breadcrumb a:hover {
+  color: var(--gold-light);
+}
+
+.ahilya-cart-hero .ahilya-cart-eyebrow {
+  color: var(--gold-light);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-cart-hero .ahilya-cart-title {
+  color: var(--ivory);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
+}
+
+.ahilya-cart-hero .ahilya-cart-title em {
+  color: var(--gold-light);
+}
+
+.ahilya-cart-hero .ahilya-cart-step {
+  color: rgba(245, 235, 215, 0.78);
+}
+
+.ahilya-cart-hero .ahilya-cart-step.is-current {
+  color: var(--ivory);
+}
+
+.ahilya-cart-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #6B5040;
+}
+
+.ahilya-cart-breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.ahilya-cart-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ahilya-cart-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B5040;
+}
+
+.ahilya-cart-step.is-current {
+  color: var(--text-dark);
+}
+
+.ahilya-cart-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: #EAD3AE;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-step.is-current .ahilya-cart-step-num {
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 160, 42, 0.55);
+}
+
+.ahilya-cart-step-sep {
+  width: 28px;
+  height: 1px;
+  background-color: rgba(200, 135, 30, 0.45);
+}
+
+.ahilya-cart-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ahilya-cart-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.ahilya-cart-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 160, 42, 0.45);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ahilya-cart-main {
+  padding-top: 30px;
+}
+
+.ahilya-cart-empty-card {
+  max-width: 560px;
+  padding: 40px 28px;
+  border-radius: 14px;
+  background-color: #FFFDF8;
+  border: 1.5px solid rgba(200, 135, 30, 0.45);
+  box-shadow: 0 12px 32px rgba(31, 20, 12, 0.07);
+}
+
+.ahilya-cart-empty-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1A120B 0%, #2D1E13 100%);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 160, 42, 0.5);
+}
+
+.ahilya-cart-empty-icon .material-symbols-outlined {
+  font-size: 28px;
+}
+
+.ahilya-cart-empty-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-empty-copy {
+  max-width: 420px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #543D2E;
+}
+
+.ahilya-cart-ship-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 135, 30, 0.42);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-ship-banner .material-symbols-outlined {
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.ahilya-cart-item-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 135, 30, 0.35);
+  box-shadow: 0 8px 22px rgba(31, 20, 12, 0.05);
+}
+
+.ahilya-cart-item-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 1 320px;
+}
+
+.ahilya-cart-thumb-link {
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 135, 30, 0.4);
+}
+
+.ahilya-cart-item-thumb {
+  width: 88px;
+  height: 116px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ahilya-cart-weave-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ahilya-cart-meta-text {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #6B5040;
+}
+
+.ahilya-cart-item-name-link {
+  text-decoration: none;
+}
+
+.ahilya-cart-item-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-item-name-link:hover .ahilya-cart-item-name {
+  color: var(--gold);
+}
+
+.ahilya-cart-stock {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.ahilya-cart-text-action {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B5040;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ahilya-cart-text-action:hover {
+  color: var(--gold);
+}
+
+.ahilya-cart-text-action.is-danger:hover {
+  color: var(--accent-red);
+}
+
+.ahilya-cart-item-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ahilya-cart-qty-val {
+  width: 34px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-line-total {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-unit-price {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: #7D6455;
+}
+
+.ahilya-cart-summary-card {
+  position: sticky;
+  top: 96px;
+  padding: 24px 22px;
+  border-radius: 14px;
+  background-color: #FFFDF8;
+  border: 1.5px solid rgba(200, 135, 30, 0.48);
+  box-shadow: 0 12px 30px rgba(31, 20, 12, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ahilya-cart-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 135, 30, 0.3);
+}
+
+.ahilya-cart-summary-items {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B5040;
+}
+
+.ahilya-cart-promo-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-promo-ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.ahilya-cart-promo-ok .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.ahilya-cart-promo-hint {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #6B5040;
+}
+
+.ahilya-cart-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(200, 135, 30, 0.28);
+}
+
+.ahilya-cart-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #543D2E;
+}
+
+.ahilya-cart-breakdown-row strong {
+  color: var(--text-dark);
+}
+
+.ahilya-cart-breakdown-row strong.is-free,
+.ahilya-cart-breakdown-row.is-discount {
+  color: var(--success);
+}
+
+.ahilya-cart-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1.5px solid rgba(200, 135, 30, 0.4);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.ahilya-cart-trust-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(200, 135, 30, 0.24);
+}
+
+.ahilya-cart-trust-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #543D2E;
+}
+
+.ahilya-cart-trust-list .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--gold);
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-cart-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-cart-item-right {
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid rgba(200, 135, 30, 0.2);
+  }
+}
+
+/* ==========================================================================
+   /about From Cocoon to Heirloom — Electric Border Cards
+   ========================================================================== */
+
+.ahilya-cocoon-section {
+  --electric-border-color: #dd8448;
+  --electric-light-color: #f3b17f;
+  --gradient-color: rgba(221, 132, 72, 0.35);
+  --color-neutral-900: #1a120b;
+}
+
+.ahilya-electric-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ahilya-cocoon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 1199.98px) {
+  .ahilya-cocoon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-cocoon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ahilya-electric-card-container {
+  padding: 2px;
+  border-radius: 24px;
+  position: relative;
+  color: #f5ebd7;
+  background:
+    linear-gradient(-30deg, var(--gradient-color), transparent, var(--gradient-color)),
+    linear-gradient(to bottom, var(--color-neutral-900), #0d0a07);
+  transition: transform 260ms ease;
+}
+
+.ahilya-electric-card-container:hover {
+  transform: translateY(-4px);
+}
+
+.ahilya-electric-inner {
+  position: relative;
+}
+
+.ahilya-electric-border-outer {
+  border: 2px solid rgba(221, 132, 72, 0.5);
+  border-radius: 24px;
+  padding-right: 4px;
+  padding-bottom: 4px;
+}
+
+.ahilya-electric-main-card {
+  width: 100%;
+  height: 410px;
+  border-radius: 24px;
+  border: 2px solid var(--electric-border-color);
+  margin-top: -4px;
+  margin-left: -4px;
+}
+
+.ahilya-electric-glow-1 {
+  border: 2px solid rgba(221, 132, 72, 0.6);
+  border-radius: 24px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.ahilya-electric-glow-2 {
+  border: 2px solid var(--electric-light-color);
+  border-radius: 24px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.ahilya-electric-overlay-1,
+.ahilya-electric-overlay-2 {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  mix-blend-mode: overlay;
+  transform: scale(1.06);
+  filter: blur(16px);
+  pointer-events: none;
+  background: linear-gradient(-30deg, white, transparent 30%, transparent 70%, white);
+}
+
+.ahilya-electric-overlay-1 {
+  opacity: 0.35;
+}
+
+.ahilya-electric-overlay-2 {
+  opacity: 0.2;
+}
+
+.ahilya-electric-bg-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  filter: blur(28px);
+  transform: scale(1.08);
+  opacity: 0.3;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(-30deg, var(--electric-light-color), transparent, var(--electric-border-color));
+}
+
+.ahilya-electric-media {
+  position: absolute;
+  inset: 6px;
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ahilya-electric-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 520ms ease;
+}
+
+.ahilya-electric-card-container:hover .ahilya-electric-media-img {
+  transform: scale(1.06);
+}
+
+.ahilya-electric-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 10, 7, 0.08) 0%,
+    rgba(16, 12, 9, 0.28) 52%,
+    rgba(13, 10, 7, 0.68) 100%
+  );
+}
+
+.ahilya-electric-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ahilya-electric-top {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 14px;
+  height: 100%;
+}
+
+.ahilya-electric-bottom {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 24px 26px;
+}
+
+.ahilya-electric-glass {
+  background:
+    radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%),
+    rgba(13, 10, 7, 0.55);
+  position: relative;
+  border-radius: 14px;
+  width: fit-content;
+  padding: 6px 14px;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 245, 224, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.ahilya-electric-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.5) 16.73%,
+    rgba(255, 255, 255, 0.1) 30.2%,
+    rgba(255, 255, 255, 0.1) 68.2%,
+    rgba(255, 255, 255, 0.6) 81.89%
+  );
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.ahilya-electric-title {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff8ec;
+  margin-top: auto;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-electric-divider {
+  margin: 0;
+  border: none;
+  height: 1px;
+  background-color: #f3b17f;
+  opacity: 0.35;
+  mask-image: linear-gradient(to right, transparent, black, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black, transparent);
+}
+
+.ahilya-electric-desc {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(245, 235, 215, 0.85);
+}
+
+/* ==========================================================================
+   /account Demo OTP Login + Royal Patron Dashboard
+   ========================================================================== */
+
+.ahilya-acc-login-page,
+.ahilya-acc-dash-page {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--black);
+  padding: 112px 0 72px;
+  min-height: 100vh;
+}
+
+.ahilya-acc-login-page {
+  display: flex;
+  align-items: center;
+}
+
+.ahilya-acc-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ahilya-acc-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 10, 7, 0.86) 0%,
+    rgba(13, 10, 7, 0.45) 35%,
+    rgba(13, 10, 7, 0.68) 100%
+  );
+}
+
+.ahilya-acc-login-card {
+  max-width: 520px;
+  padding: 40px 34px;
+  border-radius: 16px;
+  background-color: #FFFDF8;
+  border: 1.5px solid rgba(200, 135, 30, 0.45);
+  box-shadow: 0 14px 36px rgba(31, 20, 12, 0.08);
+  text-align: center;
+}
+
+.ahilya-acc-kicker {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ahilya-acc-login-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-acc-login-sub {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: #543D2E;
+}
+
+.ahilya-acc-phone-group {
+  display: flex;
+  align-items: center;
+  max-width: 390px;
+  width: 100%;
+  margin: 0 auto;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 135, 30, 0.55);
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+.ahilya-acc-phone-group:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 135, 30, 0.16);
+}
+
+.ahilya-acc-country-select {
+  height: 100%;
+  border: 0;
+  border-right: 1px solid rgba(200, 135, 30, 0.35);
+  background-color: #FFF8EC;
+  padding: 0 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.ahilya-acc-phone-input {
+  flex: 1 1 auto;
+  height: 100%;
+  border: 0;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--text-dark);
+  outline: none;
+  background: transparent;
+}
+
+.ahilya-acc-otp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, #1A120B 0%, #0D0A07 100%);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.ahilya-acc-otp-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(13, 10, 7, 0.22);
+}
+
+.ahilya-acc-otp-note {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #6B5040;
+}
+
+.ahilya-acc-demo-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: #FAEBD0;
+  border: 1px solid rgba(200, 135, 30, 0.5);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--text-dark);
+}
+
+.ahilya-acc-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #6B5040;
+}
+
+.ahilya-acc-divider::before,
+.ahilya-acc-divider::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: rgba(200, 135, 30, 0.35);
+}
+
+.ahilya-acc-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 170px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 135, 30, 0.55);
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ahilya-acc-email-btn:hover {
+  background-color: #FFF8EC;
+  border-color: var(--gold);
+}
+
+.ahilya-acc-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 152px;
+  height: 42px;
+  padding: 0 18px 0 10px;
+  border-radius: 6px;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.ahilya-acc-social-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.ahilya-acc-social-btn.is-fb {
+  background-color: #3B5998;
+}
+
+.ahilya-acc-social-btn.is-google {
+  background-color: #4285F4;
+}
+
+.ahilya-acc-social-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.ahilya-acc-social-g {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #EA4335;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Dashboard Sidebar */
+.ahilya-acc-sidebar {
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #FFFDF8;
+  border: 1.5px solid rgba(200, 135, 30, 0.48);
+  box-shadow: 0 12px 28px rgba(31, 20, 12, 0.08);
+}
+
+.ahilya-acc-user-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  background: linear-gradient(135deg, #1A120B 0%, #0D0A07 100%);
+  border-bottom: 1.5px solid rgba(212, 160, 42, 0.55);
+}
+
+.ahilya-acc-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #D4A02A 0%, #C8871E 100%);
+  color: #0D0A07;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.ahilya-acc-user-name {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ahilya-acc-user-time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--gold-light);
+  margin-top: 2px;
+}
+
+.ahilya-acc-user-time .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.ahilya-acc-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.ahilya-acc-menu-item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(200, 135, 30, 0.22);
+  background: transparent;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ahilya-acc-menu-item:last-child {
+  border-bottom: 0;
+}
+
+.ahilya-acc-menu-item:hover {
+  background-color: #FFF3DC;
+}
+
+.ahilya-acc-menu-item.is-active {
+  background-color: #FAEBD0;
+  font-weight: 700;
+  box-shadow: inset 3.5px 0 0 var(--gold);
+}
+
+.ahilya-acc-menu-item.is-logout {
+  color: var(--accent-red);
+}
+
+.ahilya-acc-menu-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ahilya-acc-menu-left .material-symbols-outlined {
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.ahilya-acc-menu-item.is-logout .material-symbols-outlined {
+  color: var(--accent-red);
+}
+
+.ahilya-acc-badge {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Dashboard Main Area */
+.ahilya-acc-greeting {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 600;
+  color: var(--ivory);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.72);
+}
+
+.ahilya-acc-greeting span {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.ahilya-acc-rewards-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  border-radius: 14px;
+  background-color: #FFFDF8;
+  border: 1.5px solid rgba(200, 135, 30, 0.42);
+  box-shadow: 0 10px 26px rgba(31, 20, 12, 0.06);
+}
+
+.ahilya-acc-infosphere-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ahilya-acc-infosphere-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #543D2E;
+}
+
+.ahilya-acc-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 7px solid #EAD3AE;
+  outline: 2px solid rgba(200, 135, 30, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  background-color: #FFF8EC;
+}
+
+.ahilya-acc-rewards-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-acc-stats-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ahilya-acc-stat-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ahilya-acc-stat-pill {
+  min-width: 118px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-align: left;
+  color: #FFFFFF;
+}
+
+.ahilya-acc-stat-pill small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.92;
+}
+
+.ahilya-acc-stat-pill strong {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.ahilya-acc-stat-pill.is-earned {
+  background-color: #1EB854;
+}
+
+.ahilya-acc-stat-pill.is-redeemed {
+  background-color: #E32026;
+}
+
+.ahilya-acc-stat-pill.is-balance {
+  background-color: #0B70DC;
+}
+
+.ahilya-acc-hint-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #543D2E;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ahilya-acc-hint-link:hover {
+  color: var(--gold);
+}
+
+.ahilya-acc-loyalty-note {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--gold-text);
+  font-weight: 600;
+}
+
+.ahilya-acc-medal {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F4D58D 0%, #C8871E 100%);
+  color: #1A120B;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(200, 135, 30, 0.28);
+}
+
+.ahilya-acc-medal .material-symbols-outlined {
+  font-size: 32px;
+}
+
+.ahilya-acc-activity-card,
+.ahilya-acc-panel {
+  padding: 32px 28px;
+  border-radius: 14px;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 135, 30, 0.38);
+  box-shadow: 0 8px 24px rgba(31, 20, 12, 0.05);
+}
+
+.ahilya-acc-activity-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #FAEBD0;
+  border: 1px solid rgba(200, 135, 30, 0.45);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ahilya-acc-activity-icon .material-symbols-outlined {
+  font-size: 32px;
+}
+
+.ahilya-acc-activity-muted {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #6B5040;
+}
+
+.ahilya-acc-activity-bold {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.ahilya-acc-panel-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ahilya-acc-subbox {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: #FFF8EC;
+  border: 1px solid rgba(200, 135, 30, 0.32);
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-wish-card-body {
+    padding: 10px 10px 12px;
+  }
+
+  .ahilya-wish-card-name {
+    font-size: 1rem;
+  }
+
+  .ahilya-wish-price {
+    font-size: 13.5px;
+  }
+
+  .ahilya-wish-card .btn-ahilya-sm {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .ahilya-wish-view-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ==========================================================================
+   Home Page: Cost-to-Cost 3-Card Promo Strip (Below Best Sellers)
+   ========================================================================== */
+
+.ahilya-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-promo-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.ahilya-promo-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8.8;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #140D09;
+  border: none;
+  box-shadow: 0 8px 22px rgba(13, 10, 7, 0.14);
+  text-decoration: none;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.ahilya-promo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(13, 10, 7, 0.22);
+}
+
+.ahilya-promo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  filter: brightness(1.24) contrast(1.03) saturate(1.06);
+  transition: transform 480ms ease;
+}
+
+.ahilya-promo-card:hover .ahilya-promo-bg {
+  transform: scale(1.03);
+}
+
+.ahilya-promo-scrim {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.ahilya-promo-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  z-index: 2;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+}
+
+.ahilya-promo-heading {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.ahilya-promo-heading span {
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1.3vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-promo-heading em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(19px, 1.85vw, 26px);
+  font-weight: 600;
+  color: #E3BA63;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-promo-box {
+  width: 100%;
+  max-width: 210px;
+  padding: 8px 10px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(227, 186, 99, 0.58);
+  background: transparent;
+}
+
+.ahilya-promo-market {
+  font-family: var(--font-sans);
+  font-size: clamp(10.5px, 0.95vw, 12.5px);
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.2;
+}
+
+.ahilya-promo-strike {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  font-size: clamp(12px, 1.1vw, 15px);
+  color: #FFFFFF;
+}
+
+.ahilya-promo-strike::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 2px;
+  background-color: #E32026;
+}
+
+.ahilya-promo-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(9.5px, 0.8vw, 11.5px);
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 3px;
+}
+
+.ahilya-promo-price {
+  font-family: var(--font-sans);
+  font-size: clamp(23px, 2.3vw, 32px);
+  font-weight: 800;
+  line-height: 1.08;
+  color: #F2BA49;
+  margin-top: 2px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.ahilya-promo-cta {
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 0.92vw, 12.5px);
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+.ahilya-promo-card:hover .ahilya-promo-cta {
+  color: #F2BA49;
+}
+
+.ahilya-promo-viewport {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.ahilya-promo-track {
+  display: flex;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ahilya-promo-slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.ahilya-promo-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ahilya-promo-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background-color: rgba(200, 135, 30, 0.35);
+  cursor: pointer;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.ahilya-promo-dot.is-active {
+  width: 22px;
+  background-color: var(--gold);
+}
+
+/* ==========================================================================
+   Home Page: New Arrivals 7-Photo 8K Editorial Banner (Below Best Sellers)
+   ========================================================================== */
+
+.ahilya-na-fullband {
+  width: 100%;
+}
+
+.ahilya-na-banner {
+  position: relative;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  padding: 24px 0 0;
+  background:
+    radial-gradient(circle at 14% 28%, rgba(212, 160, 42, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, #0D0A07 0%, #160F0A 56%, #0D0A07 100%);
+  border-top: 1.5px solid rgba(212, 160, 42, 0.48);
+  border-bottom: 1.5px solid rgba(212, 160, 42, 0.48);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ahilya-na-corner-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 110px;
+  height: 84px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ahilya-na-slide-pill {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: #2B1D13;
+  color: #F5EBD7;
+  border: 1px solid rgba(212, 160, 42, 0.45);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ahilya-na-slide-pill span:first-child {
+  color: var(--gold-light);
+}
+
+.ahilya-na-banner-main {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.ahilya-na-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.ahilya-na-brand-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.ahilya-na-brand-sub {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(247, 230, 200, 0.78);
+}
+
+.ahilya-na-mini-ornament {
+  width: 64px;
+  height: 1px;
+  margin: 10px 0 12px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.ahilya-na-banner-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.1vw, 2.8rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  color: #F7E6C8;
+  margin: 0;
+}
+
+.ahilya-na-banner-script {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.1rem, 3.1vw, 2.85rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: 0.08em;
+  color: #D4A02A;
+  margin-top: -2px;
+}
+
+.ahilya-na-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 130px;
+  margin: 10px 0 8px;
+  color: var(--gold);
+}
+
+.ahilya-na-rule span {
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: rgba(212, 160, 42, 0.52);
+}
+
+.ahilya-na-banner-sub {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: rgba(247, 230, 200, 0.78);
+  max-width: 240px;
+}
+
+.ahilya-na-explore-link {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D4A02A;
+  border-bottom: 1px solid rgba(212, 160, 42, 0.6);
+  padding-bottom: 2px;
+}
+
+.ahilya-na-explore-link:hover {
+  color: #F7E6C8;
+}
+
+/* Right 5-Panel Slanted + Center Arch Showcase (Static Frames, Hero-Style Image Crossfade) */
+.ahilya-na-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 390px;
+  padding-top: 0;
+  overflow: hidden;
+}
+
+.ahilya-na-panel {
+  position: relative;
+  border: 2px solid rgba(212, 160, 42, 0.62);
+  padding: 0;
+  background-color: #1A120B;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+}
+
+.ahilya-na-panel:hover {
+  transform: translateY(-4px);
+}
+
+.ahilya-na-panel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ahilya-na-panel-slide {
+  opacity: 0;
+  z-index: 0;
+  transform: translate3d(100%, 0, 0);
+  transition: none;
+  will-change: transform;
+}
+
+.ahilya-na-panel-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+  transform: translate3d(0, 0, 0);
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-na-panel-slide.is-exiting {
+  opacity: 1;
+  z-index: 1;
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ahilya-na-panel.is-far-left,
+.ahilya-na-panel.is-mid-left {
+  flex: 1 1 0;
+  height: 325px;
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+}
+
+.ahilya-na-panel.is-far-right,
+.ahilya-na-panel.is-mid-right {
+  flex: 1 1 0;
+  height: 325px;
+  clip-path: polygon(0 0, 93% 0, 100% 100%, 7% 100%);
+}
+
+.ahilya-na-panel.is-center {
+  flex: 1.35 1 0;
+  height: 380px;
+  border: 0;
+  background: transparent;
+  clip-path: url(#na-center-ogee-clip);
+  filter: drop-shadow(0 12px 24px rgba(13, 10, 7, 0.24));
+  z-index: 3;
+}
+
+.ahilya-na-center-hitarea {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.ahilya-na-center-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 28px 10px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(13, 10, 7, 0.82) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ahilya-na-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 210, 107, 0.88);
+  background: rgba(13, 10, 7, 0.55);
+  backdrop-filter: blur(4px);
+  color: #FFFDF8;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ahilya-na-outline-btn .material-symbols-outlined {
+  font-size: 13px;
+  color: var(--gold-light);
+}
+
+.ahilya-na-outline-btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold-light);
+  color: #0D0A07;
+}
+
+.ahilya-na-outline-btn:hover .material-symbols-outlined {
+  color: #0D0A07;
+}
+
+.ahilya-na-panel-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 10px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(13, 10, 7, 0.88) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ahilya-na-panel-name {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFDF8;
+  line-height: 1.15;
+}
+
+.ahilya-na-panel-price {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-top: 2px;
+}
+
+/* Bottom 4-Column Trust Strip */
+.ahilya-na-trust-bar {
+  position: relative;
+  width: 100%;
+  margin-top: 18px;
+  padding: 26px 0;
+  border-radius: 0;
+  background: linear-gradient(135deg, #0D0A07 0%, #1A120B 52%, #0D0A07 100%);
+  border-top: 1px solid rgba(212, 160, 42, 0.28);
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+.ahilya-na-trust-bar::before,
+.ahilya-na-trust-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.ahilya-na-trust-bar::before {
+  top: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpolygon points='0,0 16,0 8,8' fill='%23D29E3B'/%3E%3C/svg%3E");
+}
+
+.ahilya-na-trust-bar::after {
+  bottom: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpolygon points='0,8 8,0 16,8' fill='%23D29E3B'/%3E%3C/svg%3E");
+}
+
+.ahilya-na-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.ahilya-na-trust-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 18px;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: #FAF3E7;
+  text-align: left;
+}
+
+.ahilya-na-trust-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 44px;
+  background-color: rgba(210, 158, 59, 0.35);
+}
+
+.ahilya-na-trust-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #D29E3B;
+}
+
+.ahilya-na-trust-icon .material-symbols-outlined {
+  font-size: 26px;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-na-banner {
+    padding: 44px 0 0;
+  }
+
+  .ahilya-na-banner-main {
+    padding-left: 16px;
+    padding-right: 16px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ahilya-na-stage {
+    min-height: 250px;
+    gap: 5px;
+  }
+
+  .ahilya-na-panel.is-far-left,
+  .ahilya-na-panel.is-far-right {
+    display: none;
+  }
+
+  .ahilya-na-panel.is-mid-left,
+  .ahilya-na-panel.is-mid-right {
+    flex: 0.9 1 0;
+    height: 205px;
+  }
+
+  .ahilya-na-panel.is-center {
+    height: 268px;
+    flex: 1.85 1 0;
+  }
+
+  .ahilya-na-center-actions {
+    padding: 20px 6px 8px;
+    gap: 4px;
+  }
+
+  .ahilya-na-outline-btn {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 8.5px;
+    letter-spacing: 0.03em;
+    gap: 3px;
+  }
+
+  .ahilya-na-outline-btn .material-symbols-outlined {
+    font-size: 11px;
+  }
+
+  .ahilya-na-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+
+  .ahilya-na-trust-item {
+    font-size: 15px;
+    padding: 6px 10px;
+  }
+
+  .ahilya-na-trust-item:nth-child(even)::after {
+    display: none;
+  }
+}
+
+/* My Orders Cards */
+.ahilya-order-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #FFFDF8;
+  border: 1px solid rgba(200, 135, 30, 0.38);
+  box-shadow: 0 6px 20px rgba(31, 20, 12, 0.05);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ahilya-order-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 10px 26px rgba(31, 20, 12, 0.08);
+}
+
+.ahilya-order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background-color: #FAEBD0;
+  border-bottom: 1px solid rgba(200, 135, 30, 0.28);
+}
+
+.ahilya-order-meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.ahilya-order-meta-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #6B5040;
+}
+
+.ahilya-order-meta-val {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.ahilya-order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ahilya-order-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.ahilya-order-status.is-delivered {
+  background-color: rgba(37, 96, 59, 0.12);
+  color: #25603B;
+  border: 1px solid rgba(37, 96, 59, 0.35);
+}
+
+.ahilya-order-status.is-shipped {
+  background-color: rgba(200, 135, 30, 0.14);
+  color: #8C5B10;
+  border: 1px solid rgba(200, 135, 30, 0.45);
+}
+
+.ahilya-order-status.is-processing {
+  background-color: rgba(26, 18, 11, 0.08);
+  color: var(--brown-dark);
+  border: 1px solid rgba(26, 18, 11, 0.25);
+}
+
+.ahilya-order-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.ahilya-order-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 260px;
+}
+
+.ahilya-order-thumb-wrap {
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 135, 30, 0.4);
+}
+
+.ahilya-order-thumb {
+  width: 72px;
+  height: 96px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ahilya-order-name-link {
+  text-decoration: none;
+}
+
+.ahilya-order-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.ahilya-order-name-link:hover .ahilya-order-name {
+  color: var(--gold);
+}
+
+.ahilya-order-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #543D2E;
+}
+
+.ahilya-order-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: #FFF8EC;
+  border: 1px solid rgba(200, 135, 30, 0.35);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+
+.ahilya-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ahilya-order-track-box {
+  padding: 14px 18px;
+  background-color: #FFF8EC;
+  border-top: 1px solid rgba(200, 135, 30, 0.25);
+}
+
+.ahilya-order-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ahilya-order-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #7D6455;
+}
+
+.ahilya-order-step.is-done {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.ahilya-order-step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: #EAD3AE;
+  color: #543D2E;
+}
+
+.ahilya-order-step.is-done .ahilya-order-step-dot {
+  background-color: var(--brown-dark);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-order-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   /about Our Values — Full-Width Split Editorial Showcase
+   ========================================================================== */
+
+.ahilya-values-split-band {
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  padding: 58px 0;
+  background-color: #24090B;
+}
+
+.ahilya-values-split-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.ahilya-values-split-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #24090B 0%,
+    #24090B 44%,
+    rgba(36, 9, 11, 0.88) 55%,
+    rgba(36, 9, 11, 0.3) 68%,
+    rgba(36, 9, 11, 0) 80%
+  );
+}
+
+.ahilya-values-split-copy {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ahilya-values-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.ahilya-values-mini-card {
+  padding: 16px 14px;
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.05);
+  border: 1px solid rgba(223, 192, 141, 0.28);
+  transition: border-color 200ms ease, transform 200ms ease, background-color 200ms ease;
+}
+
+.ahilya-values-mini-card:hover {
+  transform: translateY(-3px);
+  border-color: #DFC08D;
+  background: rgba(255, 253, 248, 0.09);
+}
+
+.ahilya-values-mini-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(223, 192, 141, 0.14);
+  border: 1px solid rgba(223, 192, 141, 0.45);
+  color: #DFC08D;
+  margin-bottom: 10px;
+}
+
+.ahilya-values-mini-icon .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.ahilya-values-mini-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #FFFDF8;
+  margin-bottom: 4px;
+}
+
+.ahilya-values-mini-desc {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(245, 235, 224, 0.78);
+}
+
+.ahilya-values-photo-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10.5;
+  border: 1px solid rgba(223, 192, 141, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.ahilya-values-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+.ahilya-values-photo-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(36, 9, 11, 0.55) 0%, transparent 32%);
+}
+
+@media (max-width: 767.98px) {
+  .ahilya-values-split-band {
+    min-height: 420px;
+    padding: 40px 0;
+  }
+
+  .ahilya-values-split-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(36, 9, 11, 0.84) 0%,
+      rgba(36, 9, 11, 0.74) 55%,
+      rgba(36, 9, 11, 0.9) 100%
+    );
+  }
+
+  .ahilya-values-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.ahilya-values-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(232, 200, 140, 0.82);
+  margin-bottom: 14px;
+}
+
+.ahilya-values-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.8vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.06;
+  color: #FFFDF8;
+  margin: 0;
+}
+
+.ahilya-values-title em {
+  font-style: italic;
+  color: #DFC08D;
+}
+
+.ahilya-values-rule {
+  width: 38px;
+  height: 1px;
+  background-color: rgba(223, 192, 141, 0.65);
+  margin: 22px 0 18px;
+}
+
+.ahilya-values-desc {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(245, 235, 224, 0.82);
+  max-width: 390px;
+  margin-bottom: 24px;
+}
+
+.ahilya-values-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.ahilya-values-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border: 1px solid rgba(223, 192, 141, 0.55);
+  background: transparent;
+  color: #F5EBD7;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.ahilya-values-outline-btn:hover {
+  background-color: #DFC08D;
+  border-color: #DFC08D;
+  color: #24090B;
+}
+
+.ahilya-values-meta {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(223, 192, 141, 0.78);
+}
+
+@media (max-width: 767.98px) {
+  .ahilya-values-split-band {
+    min-height: 400px;
+    padding: 44px 0;
+  }
+
+  .ahilya-values-split-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(36, 9, 11, 0.82) 0%,
+      rgba(36, 9, 11, 0.72) 55%,
+      rgba(36, 9, 11, 0.9) 100%
+    );
+  }
+}
+
+/* ==========================================================================
+   Site-Wide Royal Black, Espresso & Gold Theme (Matching /shop-all)
+   ========================================================================== */
+.ahilya-lines-rule {
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 42, 0.68), transparent);
+}
+
+.ahilya-home-page #bestsellers a.typo-label {
+  color: #D4A02A !important;
+}
+
+.ahilya-home-page #bestsellers a.typo-label:hover {
+  color: #F7E6C8 !important;
+}
+
+/* Royal Black & Gold theme over connoisseurs / patrons background image */
+.ahilya-testimonial-floral-band {
+  background-color: #0D0A07;
+  color: #F7E6C8;
+}
+
+.ahilya-testimonial-floral-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 75% at 50% 50%,
+    rgba(13, 10, 7, 0.56) 0%,
+    rgba(13, 10, 7, 0.28) 65%,
+    rgba(13, 10, 7, 0.48) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ahilya-testimonial-floral-band > .ahilya-container {
+  z-index: 2;
+}
+
+.ahilya-testimonial-floral-band .typo-h2,
+.ahilya-testimonial-floral-band .ahilya-testimonial-quote,
+.ahilya-testimonial-floral-band .ahilya-testimonial-hero-quote,
+.ahilya-testimonial-floral-band .ahilya-testimonial-author {
+  color: #F7E6C8;
+}
+
+.ahilya-testimonial-floral-band .typo-caption,
+.ahilya-testimonial-floral-band .ahilya-testimonial-city {
+  color: rgba(247, 230, 200, 0.76);
+}
+
+.ahilya-testimonial-floral-band .ahilya-testimonial-saree {
+  color: #D4A02A;
+}
+
+.ahilya-testimonial-floral-band .ahilya-testimonial-nav {
+  background-color: rgba(22, 15, 10, 0.85);
+  border-color: rgba(212, 160, 42, 0.58);
+  color: #F7E6C8;
+}
+
+.ahilya-testimonial-floral-band .ahilya-testimonial-nav:hover {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+/* Inner pages inherit global Royal Black/Espresso gradient */
+.ahilya-wish-page,
+.ahilya-cart-page,
+.ahilya-contact-page,
+.ahilya-about-page {
+  background: transparent;
+  color: #F7E6C8;
+}
+
+/* Dark obsidian scrims for /about heritage background bands */
+.ahilya-about-scrim-light,
+.ahilya-about-scrim-warm {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 10, 7, 0.88) 0%,
+    rgba(22, 15, 10, 0.82) 50%,
+    rgba(13, 10, 7, 0.9) 100%
+  );
+}
+
+/* Dark cards & summaries across Wishlist, Cart, Account, Contact, Product */
+.ahilya-wish-card,
+.ahilya-cart-item-card,
+.ahilya-cart-summary-card,
+.ahilya-cart-empty-card,
+.ahilya-cart-ship-banner,
+.ahilya-order-card,
+.ahilya-contact-card,
+.ahilya-contact-info-box,
+.ahilya-contact-info-card,
+.ahilya-contact-form-card,
+.ahilya-contact-faq-item {
+  background: linear-gradient(180deg, #160F0A 0%, #0D0A07 100%);
+  border-color: rgba(212, 160, 42, 0.38);
+  color: #F7E6C8;
+}
+
+.ahilya-contact-card-title,
+.ahilya-contact-section-heading,
+.ahilya-contact-faq-btn,
+.ahilya-contact-field-label,
+.ahilya-contact-inline-link {
+  color: #F7E6C8;
+}
+
+.ahilya-contact-inline-link:hover,
+.ahilya-contact-card-meta,
+.ahilya-contact-section-kicker {
+  color: #D4A02A;
+}
+
+.ahilya-contact-card-text,
+.ahilya-contact-faq-ans,
+.ahilya-contact-privacy-note {
+  color: rgba(247, 230, 200, 0.78);
+}
+
+.ahilya-contact-topic-pill {
+  background-color: #0D0A07;
+  border-color: rgba(212, 160, 42, 0.45);
+  color: #F7E6C8;
+}
+
+.ahilya-contact-topic-pill:hover {
+  background-color: rgba(212, 160, 42, 0.14);
+  border-color: #D4A02A;
+}
+
+.ahilya-contact-topic-pill.is-active {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+.ahilya-contact-form-card .ahilya-input,
+.ahilya-contact-form-card .ahilya-select {
+  background-color: #0D0A07;
+  border: 1px solid rgba(212, 160, 42, 0.48);
+  color: #F7E6C8;
+}
+
+.ahilya-contact-form-card .ahilya-input::placeholder {
+  color: rgba(247, 230, 200, 0.45);
+}
+
+.ahilya-contact-form-card .btn-ahilya-outline-gold {
+  background-color: rgba(212, 160, 42, 0.1);
+  border-color: rgba(212, 160, 42, 0.65);
+  color: #F7E6C8;
+}
+
+.ahilya-contact-form-card .btn-ahilya-outline-gold:hover {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+.ahilya-wish-card-name,
+.ahilya-wish-price,
+.ahilya-wish-rec-heading,
+.ahilya-cart-item-name,
+.ahilya-cart-empty-title,
+.ahilya-cart-line-total,
+.ahilya-cart-qty-val,
+.ahilya-cart-promo-label,
+.ahilya-cart-total-row,
+.ahilya-order-title {
+  color: #F7E6C8;
+}
+
+.ahilya-cart-item-name {
+  font-size: clamp(1.25rem, 1.5vw, 1.45rem);
+}
+
+.ahilya-cart-line-total {
+  font-size: 17px;
+}
+
+.ahilya-cart-total-row {
+  font-size: 1.5rem;
+}
+
+.ahilya-cart-total-row strong {
+  color: #D4A02A;
+}
+
+.ahilya-cart-ship-banner strong,
+.ahilya-cart-promo-hint strong {
+  color: #D4A02A;
+}
+
+.ahilya-cart-empty-copy {
+  font-size: 15px;
+  color: rgba(247, 230, 200, 0.78);
+}
+
+.ahilya-cart-meta-text,
+.ahilya-cart-unit-price,
+.ahilya-cart-summary-items,
+.ahilya-cart-promo-hint,
+.ahilya-cart-trust-list > div {
+  font-size: 13px;
+  color: rgba(247, 230, 200, 0.76);
+}
+
+.ahilya-cart-meta-text strong {
+  color: #F7E6C8;
+}
+
+.ahilya-cart-breakdown-row {
+  font-size: 14.5px;
+  color: rgba(247, 230, 200, 0.78);
+}
+
+.ahilya-cart-breakdown-row strong {
+  color: #F7E6C8;
+}
+
+.ahilya-cart-stock,
+.ahilya-cart-promo-ok,
+.ahilya-cart-breakdown-row strong.is-free,
+.ahilya-cart-breakdown-row.is-discount {
+  color: #7ED9A4;
+}
+
+.ahilya-cart-text-action {
+  font-size: 12.5px;
+  color: rgba(247, 230, 200, 0.82);
+}
+
+.ahilya-cart-text-action:hover {
+  color: #D4A02A;
+}
+
+.ahilya-cart-text-action.is-danger {
+  color: #F48B98;
+}
+
+.ahilya-cart-text-action.is-danger:hover {
+  color: #FF6B7E;
+}
+
+.ahilya-cart-page .ahilya-qty-stepper {
+  background-color: #0D0A07;
+  border: 1px solid rgba(212, 160, 42, 0.45);
+}
+
+.ahilya-cart-page .ahilya-qty-btn {
+  color: #D4A02A;
+  font-weight: 600;
+}
+
+.ahilya-cart-page .ahilya-qty-btn:hover {
+  background-color: rgba(212, 160, 42, 0.16);
+  color: #F7E6C8;
+}
+
+.ahilya-cart-summary-card .ahilya-input {
+  background-color: #0D0A07;
+  border: 1px solid rgba(212, 160, 42, 0.48);
+  color: #F7E6C8;
+  font-size: 13.5px;
+}
+
+.ahilya-cart-summary-card .ahilya-input::placeholder {
+  color: rgba(247, 230, 200, 0.45);
+}
+
+.ahilya-cart-summary-card .btn-ahilya-outline-gold {
+  background-color: rgba(212, 160, 42, 0.1);
+  border-color: rgba(212, 160, 42, 0.65);
+  color: #F7E6C8;
+}
+
+.ahilya-cart-summary-card .btn-ahilya-outline-gold:hover {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+.ahilya-wish-fabric,
+.ahilya-wish-mrp,
+.ahilya-wish-eyebrow {
+  color: rgba(247, 230, 200, 0.68);
+}
+
+.ahilya-wish-view-all,
+.ahilya-wish-off {
+  color: #D4A02A;
+}
+
+.ahilya-wish-card .btn-ahilya-outline-gold {
+  background-color: rgba(212, 160, 42, 0.08);
+  border-color: rgba(212, 160, 42, 0.65);
+  color: #F7E6C8;
+}
+
+.ahilya-wish-card .btn-ahilya-outline-gold:hover {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+.ahilya-wish-view-btn {
+  background-color: rgba(212, 160, 42, 0.08);
+  border-color: rgba(212, 160, 42, 0.65);
+  color: #D4A02A;
+}
+
+.ahilya-wish-view-btn:hover {
+  background-color: #D4A02A;
+  border-color: #D4A02A;
+  color: #0D0A07;
+}
+
+.ahilya-wish-remove-btn,
+.ahilya-wish-save-btn {
+  background: rgba(13, 10, 7, 0.85);
+  border-color: rgba(212, 160, 42, 0.55);
+  color: #F7E6C8;
+}
+
+.ahilya-page-btn {
+  background-color: #1A120B;
+  color: #F7E6C8;
+  border-color: rgba(212, 160, 42, 0.35);
+}
+
+.ahilya-page-btn.is-active,
+.ahilya-page-btn:hover:not(:disabled) {
+  background-color: #D4A02A;
+  color: #0D0A07;
+  border-color: #D4A02A;
+}

@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Ahilya — Try the Look Right-to-Left Center-Hero Carousel (No Blur)
+   ========================================================================== */
+
+.ahilya-try-section {
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.ahilya-try-inner {
+  padding-top: 38px;
+  padding-bottom: 26px;
+}
+
+.ahilya-try-header {
+  text-align: center;
+  margin: 0 auto 10px;
+}
+
+.ahilya-try-subtitle {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(247, 230, 200, 0.72);
+  margin: 0;
+}
+
+/* Right-to-Left Center-Hero Carousel Stage */
+.ahilya-try-stage {
+  position: relative;
+  width: 100%;
+  height: 428px;
+  margin-top: 14px;
+  border-bottom: 1px solid rgba(200, 153, 58, 0.28);
+  overflow: hidden;
+}
+
+.ahilya-try-slide-card {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  border: 0;
+  background: transparent;
+  padding: 0 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 550ms ease;
+  z-index: 2;
+}
+
+.ahilya-try-slide-card:focus-visible {
+  outline: 2px solid #7A1840;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+.ahilya-try-slide-card.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ahilya-try-slide-frame {
+  width: 145px;
+  height: 235px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    width 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms ease;
+  background: transparent;
+}
+
+.ahilya-try-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: none;
+  opacity: 1;
+  display: block;
+}
+
+/* Middle card is BIG, 3 smaller cards on left & 3 smaller cards on right, zero blur */
+.ahilya-try-slide-card.offset-0 {
+  z-index: 5;
+  margin-left: -120px;
+  transform: translateX(0);
+}
+
+.ahilya-try-slide-card.offset-0 .ahilya-try-slide-frame {
+  width: 240px;
+  height: 406px;
+}
+
+.ahilya-try-slide-card.offset--1,
+.ahilya-try-slide-card.offset-1 {
+  z-index: 4;
+  margin-left: -101px;
+}
+
+.ahilya-try-slide-card.offset--1 {
+  transform: translateX(-210px);
+}
+
+.ahilya-try-slide-card.offset-1 {
+  transform: translateX(210px);
+}
+
+.ahilya-try-slide-card.offset--1 .ahilya-try-slide-frame,
+.ahilya-try-slide-card.offset-1 .ahilya-try-slide-frame {
+  width: 202px;
+  height: 368px;
+}
+
+.ahilya-try-slide-card.offset--2,
+.ahilya-try-slide-card.offset-2 {
+  z-index: 3;
+  margin-left: -86.5px;
+}
+
+.ahilya-try-slide-card.offset--2 {
+  transform: translateX(-370px);
+}
+
+.ahilya-try-slide-card.offset-2 {
+  transform: translateX(370px);
+}
+
+.ahilya-try-slide-card.offset--2 .ahilya-try-slide-frame,
+.ahilya-try-slide-card.offset-2 .ahilya-try-slide-frame {
+  width: 173px;
+  height: 310px;
+}
+
+.ahilya-try-slide-card.offset--3,
+.ahilya-try-slide-card.offset-3 {
+  z-index: 2;
+  margin-left: -72px;
+}
+
+.ahilya-try-slide-card.offset--3 {
+  transform: translateX(-505px);
+}
+
+.ahilya-try-slide-card.offset-3 {
+  transform: translateX(505px);
+}
+
+.ahilya-try-slide-card.offset--3 .ahilya-try-slide-frame,
+.ahilya-try-slide-card.offset-3 .ahilya-try-slide-frame {
+  width: 144px;
+  height: 256px;
+}
+
+.ahilya-try-indicator {
+  margin-top: 6px;
+  height: 4px;
+  width: 44px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 220ms ease-out;
+}
+
+.ahilya-try-slide-card.is-center .ahilya-try-indicator {
+  background: #8B143D;
+}
+
+/* Bottom Maroon Ticker Strip */
+.ahilya-try-ticker {
+  width: 100%;
+  background: linear-gradient(90deg, #4A0E12 0%, #5A0C12 50%, #4A0E12 100%);
+  border-top: 1px solid rgba(229, 188, 91, 0.35);
+  padding: 9px 0;
+  overflow: hidden;
+}
+
+.ahilya-try-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ahilyaTryTickerScroll 32s linear infinite;
+}
+
+.ahilya-try-ticker:hover .ahilya-try-ticker-track {
+  animation-play-state: paused;
+}
+
+.ahilya-try-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+  padding: 0 20px;
+}
+
+.ahilya-try-ticker-text {
+  font-family: 'Poppins', var(--font-sans, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.ahilya-try-ticker-text--gold {
+  color: #FFC21A;
+}
+
+.ahilya-try-ticker-star {
+  color: #FFC21A;
+  font-size: 11px;
+}
+
+@keyframes ahilyaTryTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahilya-try-ticker-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .ahilya-try-stage {
+    height: 396px;
+  }
+
+  .ahilya-try-slide-card.offset-0 {
+    margin-left: -109px;
+    transform: translateX(0);
+  }
+
+  .ahilya-try-slide-card.offset-0 .ahilya-try-slide-frame {
+    width: 218px;
+    height: 374px;
+  }
+
+  .ahilya-try-slide-card.offset--1,
+  .ahilya-try-slide-card.offset-1 {
+    margin-left: -92.5px;
+  }
+
+  .ahilya-try-slide-card.offset--1 {
+    transform: translateX(-196px);
+  }
+
+  .ahilya-try-slide-card.offset-1 {
+    transform: translateX(196px);
+  }
+
+  .ahilya-try-slide-card.offset--1 .ahilya-try-slide-frame,
+  .ahilya-try-slide-card.offset-1 .ahilya-try-slide-frame {
+    width: 185px;
+    height: 331px;
+  }
+
+  .ahilya-try-slide-card.offset--2,
+  .ahilya-try-slide-card.offset-2 {
+    margin-left: -77px;
+  }
+
+  .ahilya-try-slide-card.offset--2 {
+    transform: translateX(-345px);
+  }
+
+  .ahilya-try-slide-card.offset-2 {
+    transform: translateX(345px);
+  }
+
+  .ahilya-try-slide-card.offset--2 .ahilya-try-slide-frame,
+  .ahilya-try-slide-card.offset-2 .ahilya-try-slide-frame {
+    width: 154px;
+    height: 269px;
+  }
+
+  .ahilya-try-slide-card.offset--3,
+  .ahilya-try-slide-card.offset-3 {
+    margin-left: -62.5px;
+  }
+
+  .ahilya-try-slide-card.offset--3 {
+    transform: translateX(-468px);
+  }
+
+  .ahilya-try-slide-card.offset-3 {
+    transform: translateX(468px);
+  }
+
+  .ahilya-try-slide-card.offset--3 .ahilya-try-slide-frame,
+  .ahilya-try-slide-card.offset-3 .ahilya-try-slide-frame {
+    width: 125px;
+    height: 218px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ahilya-try-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ahilya-try-detail-stage {
+    flex-direction: column;
+    gap: 14px;
+    min-height: 340px;
+  }
+
+  .ahilya-try-detail-name-wrap {
+    align-items: center;
+  }
+
+  .ahilya-try-detail-img {
+    height: 360px;
+  }
+
+  .ahilya-try-pieces-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ahilya-try-piece-item {
+    border-bottom: 0;
+    padding: 8px 10px;
+    background: #FFFBFF;
+    border: 1px solid #E7E0EE;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ahilya-try-inner {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+
+  .ahilya-try-stage {
+    height: 316px;
+  }
+
+  .ahilya-try-slide-card.offset-0 {
+    margin-left: -90px;
+    transform: translateX(0);
+  }
+
+  .ahilya-try-slide-card.offset-0 .ahilya-try-slide-frame {
+    width: 180px;
+    height: 296px;
+  }
+
+  .ahilya-try-slide-card.offset--1,
+  .ahilya-try-slide-card.offset-1 {
+    margin-left: -69px;
+  }
+
+  .ahilya-try-slide-card.offset--1 {
+    transform: translateX(-148px);
+  }
+
+  .ahilya-try-slide-card.offset-1 {
+    transform: translateX(148px);
+  }
+
+  .ahilya-try-slide-card.offset--1 .ahilya-try-slide-frame,
+  .ahilya-try-slide-card.offset-1 .ahilya-try-slide-frame {
+    width: 138px;
+    height: 230px;
+  }
+
+  .ahilya-try-slide-card.offset--2,
+  .ahilya-try-slide-card.offset-2,
+  .ahilya-try-slide-card.offset--3,
+  .ahilya-try-slide-card.offset-3 {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ahilya-try-detail-img {
+    height: 300px;
+  }
+
+  .ahilya-try-pieces-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ahilya-try-piece-thumb {
+    width: 44px;
+    height: 44px;
+  }
+}

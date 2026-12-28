@@ -1,0 +1,354 @@
+/* Collections page — editorial bands (design reference: callections/demo.png) */
+
+.ec-wrapper {
+    background: transparent;
+    overflow: visible;
+    max-width: 1173px;
+    margin: 0 auto;
+    padding: 120px 0 160px;
+}
+
+/* ---------- block / band ---------- */
+.ec-block {
+    position: relative;
+}
+
+.ec-block + .ec-block {
+    margin-top: 130px;
+}
+
+.ec-band {
+    min-height: 430px;
+    height: auto;
+    position: relative;
+}
+
+.ec-half {
+    position: relative;
+    min-height: 430px;
+    height: auto;
+}
+
+/* ---------- model panel (PNG cut-out overflows top & bottom) ---------- */
+.ec-photo-col {
+    background: radial-gradient(circle at 50% 30%, #5a4a35 0%, #3a2c1d 52%, #1c130b 100%);
+    overflow: visible;
+}
+
+.ec-photo {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: calc(100% + 218px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.45));
+}
+
+/* ---------- close-up background panel + glass card ---------- */
+.ec-bg-col {
+    overflow: hidden;
+    background-size: 210%;
+    background-position: center 42%;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 22px;
+}
+
+.ec-bg-col::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(24, 18, 12, 0.25), rgba(24, 18, 12, 0.25));
+    z-index: 1;
+}
+
+/* ---------- glass card ---------- */
+.ec-glass {
+    position: relative;
+    z-index: 2;
+    width: 94%;
+    max-width: none;
+    padding: 22px 26px 24px;
+    text-align: center;
+    background: rgba(255, 250, 240, 0.94);
+    border: 1px solid rgba(212, 160, 42, 0.55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+}
+
+/* ---------- typography ---------- */
+.ec-title {
+    font-family: "Playfair Display", serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: 0.8px;
+    color: #111;
+    margin: 0 0 10px;
+    position: relative;
+}
+
+.ec-script {
+    display: block;
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1;
+    color: #222;
+    margin-top: 3px;
+    letter-spacing: 0;
+}
+
+.ec-text {
+    font-family: "Open Sans", sans-serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #5f5f5f;
+    margin: 0 0 16px;
+}
+
+.ec-points {
+    list-style: none;
+    margin: 12px 0 14px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.ec-point {
+    border-left: 2px solid rgba(200, 135, 30, 0.6);
+    padding-left: 12px;
+}
+
+.ec-point-label {
+    display: block;
+    font-family: var(--font-traditional, "Cinzel", serif);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8C5B10;
+    margin-bottom: 3px;
+}
+
+.ec-point-text {
+    font-family: var(--font-sans, "Inter", sans-serif);
+    font-size: 17.5px;
+    line-height: 1.48;
+    color: #3B281B;
+    margin: 0;
+}
+
+.ec-tagline {
+    font-family: var(--font-serif, "Cormorant Garamond", serif);
+    font-style: italic;
+    font-size: 19.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #6B4410;
+    margin: 0 0 16px;
+}
+
+/* ---------- unique royal atelier button ---------- */
+.ec-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+    border: 1px solid #D4A02A;
+    outline: 1px solid rgba(212, 160, 42, 0.38);
+    outline-offset: 3px;
+    border-radius: 2px;
+    padding: 11px 26px;
+    font-family: var(--font-sans, "Inter", sans-serif);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 11.5px;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #F7E6C8;
+    background: linear-gradient(135deg, #160F0A 0%, #0D0A07 100%);
+    box-shadow: 0 8px 20px rgba(13, 10, 7, 0.28);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 240ms ease,
+        border-color 240ms ease,
+        outline-color 240ms ease,
+        color 240ms ease,
+        background 240ms ease;
+}
+
+.ec-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(247, 230, 200, 0.32) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.ec-btn-label,
+.ec-btn-arrow {
+    position: relative;
+    z-index: 1;
+}
+
+.ec-btn-arrow {
+    font-size: 14px;
+    line-height: 1;
+    color: #D4A02A;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
+}
+
+.ec-btn:hover,
+.ec-btn:focus {
+    color: #0D0A07;
+    background: linear-gradient(135deg, #E5B94C 0%, #C8871E 100%);
+    border-color: #E5B94C;
+    outline-color: rgba(212, 160, 42, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(212, 160, 42, 0.34);
+    text-decoration: none;
+}
+
+.ec-btn:hover::before,
+.ec-btn:focus::before {
+    left: 140%;
+}
+
+.ec-btn:hover .ec-btn-arrow,
+.ec-btn:focus .ec-btn-arrow {
+    color: #0D0A07;
+    transform: translateX(4px);
+}
+
+.ec-btn-green {
+    background: linear-gradient(135deg, #160F0A 0%, #0D0A07 100%);
+}
+
+.ec-btn-gold {
+    background: linear-gradient(135deg, #24170D 0%, #120B06 100%);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 991.98px) {
+    .ec-wrapper {
+        padding: 110px 0 150px;
+    }
+
+    .ec-block + .ec-block {
+        margin-top: 120px;
+    }
+
+    .ec-band {
+        min-height: 400px;
+        height: auto;
+    }
+
+    .ec-glass {
+        width: 96%;
+        max-width: none;
+        padding: 18px 18px 22px;
+    }
+
+    .ec-title {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .ec-script {
+        font-size: 23px;
+    }
+
+    .ec-text {
+        font-size: 14.5px;
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+
+    .ec-btn {
+        font-size: 10.5px;
+        padding: 9px 20px;
+        letter-spacing: 0.16em;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ec-wrapper {
+        padding: 36px 0 60px;
+    }
+
+    .ec-block + .ec-block {
+        margin-top: 32px;
+    }
+
+    .ec-band {
+        height: auto;
+    }
+
+    .ec-photo-col,
+    .ec-bg-col {
+        min-height: 320px;
+    }
+
+    .ec-photo-col {
+        height: 320px;
+        overflow: hidden;
+    }
+
+    .ec-bg-col {
+        height: auto;
+    }
+
+    .ec-photo {
+        height: calc(100% + 122px);
+    }
+
+    .ec-glass {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: auto;
+        max-width: none;
+        margin: 22px 16px;
+        padding: 24px 18px 28px;
+    }
+
+    .ec-title {
+        font-size: 32px;
+    }
+
+    .ec-script {
+        font-size: 27px;
+    }
+
+    .ec-text {
+        font-size: 16px;
+    }
+
+    .ec-btn {
+        font-size: 11.5px;
+        padding: 11px 24px;
+    }
+}
